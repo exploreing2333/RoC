@@ -13,7 +13,7 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a2528'/%3E%3Cpath d='M12 46L27 18h8L20 46zm16 0l15-28h8L36 46z' fill='%23c9ed85'/%3E%3C/svg%3E"
     />
-    <link rel="stylesheet" href="style.css?v=10" />
+    <link rel="stylesheet" href="style.css?v=11" />
     <script src="site.js?v=9" defer></script>
   </head>
   <body>
@@ -33,56 +33,76 @@
       <section class="hero">
         <div class="wrap hero-grid">
           <div class="hero-copy">
-            <p class="kicker">
-              <span></span
-              ><a href="https://arxiv.org/abs/2611.26341"
-                >arXiv:2611.26341 · Robotics</a
-              >
-            </p>
-            <h1>Reasoning<br /><em>on Call</em></h1>
-            <h2>
-              Efficient Agentic Robot Control for Long-Horizon Robot
-              Manipulation
-            </h2>
-            <p class="lede">
-              RoC uses an <strong>online task-state monitor</strong> to
-              coordinate a low-level policy and a reasoning agent. From temporal
-              visual observations and ordered interaction memory, the monitor
-              estimates progress within the active subtask and predicts its
-              successor. Progress anomalies, transition requests, and critical
-              contact events trigger agent review for
-              <strong>execution repair</strong>, <strong>plan revision</strong>,
-              or both.
-            </p>
-            <div class="actions">
-              <a class="btn bright" href="#method">View the framework</a
-              ><a
-                class="btn outline"
-                href="assets/papers/roc-paper-and-supplement.pdf"
-                >Read the paper</a
-              >
+            <div class="hero-heading">
+              <p class="kicker">
+                <span></span
+                ><a href="https://arxiv.org/abs/2611.26341"
+                  >arXiv:2611.26341 · Robotics</a
+                >
+              </p>
+              <h1>Reasoning<br /><em>on Call</em></h1>
+              <h2>
+                Efficient Agentic Robot Control for Long-Horizon Robot
+                Manipulation
+              </h2>
+            </div>
+            <div class="hero-intro">
+              <p class="lede">
+                RoC uses an <strong>online task-state monitor</strong> to
+                coordinate a low-level policy and a reasoning agent. From
+                temporal visual observations and ordered interaction memory, the
+                monitor estimates progress within the active subtask and
+                predicts its successor. Progress anomalies, transition requests,
+                and critical contact events trigger agent review for
+                <strong>execution repair</strong>,
+                <strong>plan revision</strong>, or both.
+              </p>
+              <div class="actions">
+                <a class="btn bright" href="#method">View the framework</a
+                ><a
+                  class="btn outline"
+                  href="assets/papers/roc-paper-and-supplement.pdf"
+                  >Read the paper</a
+                >
+              </div>
             </div>
           </div>
           <figure class="hero-figure">
+            <figcaption>
+              <b>From frequent reasoning to reasoning on call</b>
+              <a
+                class="source"
+                href="assets/figures/reasoning-schedules.gif?v=cropped"
+                >Full-size GIF</a
+              >
+            </figcaption>
             <picture class="hero-frame">
               <source
+                media="(max-width: 600px) and (prefers-reduced-motion: reduce)"
+                srcset="assets/figures/reasoning-schedules-mobile-still.webp"
+                width="704"
+                height="1280"
+              />
+              <source
                 media="(prefers-reduced-motion: reduce)"
-                srcset="assets/figures/reasoning-schedules-still.webp"
+                srcset="assets/figures/reasoning-schedules-still.webp?v=cropped"
+                width="1600"
+                height="704"
+              />
+              <source
+                media="(max-width: 600px)"
+                srcset="assets/figures/reasoning-schedules-mobile.gif"
+                width="704"
+                height="1280"
               />
               <img
-                src="assets/figures/reasoning-schedules.gif"
+                src="assets/figures/reasoning-schedules.gif?v=cropped"
                 width="1600"
-                height="900"
+                height="704"
                 fetchpriority="high"
                 alt="Four animated timelines show when RoC, GPT-as-Policy, Direct Control, and Policy Only call the reasoning agent."
               />
             </picture>
-            <figcaption>
-              <b>From frequent reasoning to reasoning on call</b>
-              <a class="source" href="assets/figures/reasoning-schedules.gif"
-                >Full-size GIF</a
-              >
-            </figcaption>
           </figure>
         </div>
       </section>
@@ -166,12 +186,12 @@
           <picture>
             <source
               media="(prefers-reduced-motion: reduce)"
-              srcset="assets/figures/roc-control-loop-still.webp"
+              srcset="assets/figures/roc-control-loop-still.webp?v=cropped"
             />
             <img
-              src="assets/figures/roc-control-loop.gif"
+              src="assets/figures/roc-control-loop.gif?v=cropped"
               width="1600"
-              height="900"
+              height="748"
               loading="lazy"
               alt="RoC control loop and timeline. The task-state monitor estimates subtask progress and proposes transitions. Events call the reasoning agent for review while the policy executes between calls."
             />
@@ -179,7 +199,9 @@
           <figcaption>
             <b>RoC control loop and reasoning on call</b>
             <span
-              ><a class="source" href="assets/figures/roc-control-loop.gif"
+              ><a
+                class="source"
+                href="assets/figures/roc-control-loop.gif?v=cropped"
                 >Full-size GIF</a
               >
               ·
