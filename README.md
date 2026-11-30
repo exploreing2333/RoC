@@ -1,6 +1,6 @@
 # RoC · Reasoning on Call
 
-[Project website](https://exploreing2333.github.io/RoC/) · [Paper](https://arxiv.org/abs/2611.26341) · [Supplement](assets/papers/roc-appendix.pdf)
+[Project website](https://exploreing2333.github.io/RoC/) · [Paper and supplement (PDF)](assets/papers/roc-paper-and-supplement.pdf) · [arXiv record](https://arxiv.org/abs/2611.26341)
 
 Research project website for *Reasoning on Call: Efficient Agentic Robot Control for Long-Horizon Robot Manipulation*. Ten silent clips from the authors’ video cover SO-ARM101 real-robot trials, RMBench simulation comparisons, execution repair, and plan revision.
 
