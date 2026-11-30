@@ -48,7 +48,7 @@ let playbackRequest = 0;
 
 function updateWallPlayback() {
   const request = ++playbackRequest;
-  toggle.textContent = playbackEnabled ? "Pause all clips" : "Play all clips";
+  toggle.textContent = playbackEnabled ? "Pause All Clips" : "Play All Clips";
   if (!wallVisible || !playbackEnabled || document.hidden) {
     for (const clip of clips) clip.pause();
     return;
