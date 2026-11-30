@@ -1,48 +1,48 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#1a2528">
-  <meta name="description" content="Reasoning on Call（RoC）让机器人按需调用推理智能体。观看 SO-ARM101 真机与 RMBench 仿真实验。">
+  <meta name="description" content="Reasoning on Call pairs a low-level robot policy with on-demand reasoning. Watch experiments on the SO-ARM101 robot and in RMBench simulation.">
   <title>RoC · Reasoning on Call</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a2528'/%3E%3Cpath d='M12 46L27 18h8L20 46zm16 0l15-28h8L36 46z' fill='%23c9ed85'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css"><script src="site.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#main">跳至正文</a>
-<header class="top"><div class="wrap bar"><a class="brand" href="#main" aria-label="RoC 首页"><i class="mark" aria-hidden="true"></i>RoC</a><nav aria-label="主导航"><a href="#method">方法</a><a href="#real">真机实验</a><a href="#sim">仿真实验</a><a href="#paper">论文</a></nav></div></header>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar"><a class="brand" href="#main" aria-label="RoC home"><i class="mark" aria-hidden="true"></i>RoC</a><nav aria-label="Main navigation"><a href="#method">Method</a><a href="#real">Real robot</a><a href="#sim">Simulation</a><a href="#paper">Paper</a></nav></div></header>
 <main id="main">
 <section class="hero"><div class="wrap hero-grid">
-  <div class="hero-copy"><p class="kicker"><span></span>长程机器人操作研究</p>
+  <div class="hero-copy"><p class="kicker"><span></span>Long-horizon robot manipulation</p>
   <h1>Reasoning<br><em>on Call.</em></h1>
-  <h2>让机器人在关键时刻思考。</h2><p class="lede">策略负责连续动作。遇到抓取失误、进度异常或任务切换，RoC 才调用推理智能体，判断该调整动作，还是改变下一步计划。</p>
-  <div class="actions"><a class="btn bright" href="#real"><span class="play" aria-hidden="true"></span>观看实验</a><a class="btn outline" href="https://arxiv.org/abs/2611.26341">阅读论文</a></div></div>
-  <figure class="hero-figure"><div class="hero-frame"><img src="assets/figures/tabletop-cleanup.webp" width="688" height="516" alt="白色 SO-ARM101 机械臂在橙色收纳盒和手持风扇上方执行桌面整理"><span class="crop tl"></span><span class="crop br"></span></div><figcaption><b>SO-ARM101</b><span>真机实拍 · 桌面整理</span></figcaption></figure>
+  <h2>When should a robot stop and think?</h2><p class="lede">A policy handles routine motion. When a grasp slips, progress stalls, or the next goal is unclear, RoC calls a reasoning agent to decide what to do next.</p>
+  <div class="actions"><a class="btn bright" href="#real"><span class="play" aria-hidden="true"></span>Watch experiments</a><a class="btn outline" href="https://arxiv.org/abs/2611.26341">Read the paper</a></div></div>
+  <figure class="hero-figure"><div class="hero-frame"><img src="assets/figures/tabletop-cleanup.webp" width="688" height="516" alt="A white SO-ARM101 gripper reaches across a tabletop toward an orange storage box and a handheld fan."><span class="crop tl"></span><span class="crop br"></span></div><figcaption><b>SO-ARM101</b><span>Tabletop cleanup · Real robot</span></figcaption></figure>
 </div></section>
 <div class="results"><div class="wrap numbers">
-  <div><strong>73.3<small>%</small></strong><span>三项真机任务成功率</span></div>
-  <div><strong>99.6<small>%</small></strong><span>RMBench 九项仿真任务成功率</span></div>
-  <div><strong>65.3<small>%</small></strong><span>相比 GPT-as-Policy 的 Token 降幅</span></div>
+  <div><strong>73.3<small>%</small></strong><span>Success across three real-robot tasks</span></div>
+  <div><strong>99.6<small>%</small></strong><span>Success across nine RMBench tasks</span></div>
+  <div><strong>65.3<small>%</small></strong><span>Fewer tokens than GPT-as-Policy</span></div>
 </div></div>
-<section id="method" class="wrap section method"><div><p class="eyebrow">Method</p><h2>什么时候需要推理？</h2></div>
-<div><p class="intro">机器人拿起积木后，下一步可能是放入抽屉，也可能是重新对准夹爪。RoC 用多帧视觉和已核验的交互记录跟踪进度，识别这两种情况。</p><div class="flow"><div><b>策略执行</b><p>底层策略生成一段动作，执行其中的前缀。</p></div><div><b>监控进度</b><p>结合当前画面和历史，估计进度并预测下一子任务。</p></div><div><b>按需介入</b><p>智能体核验结果、修正动作或修改计划，再把控制交回策略。</p></div></div><details><summary>查看论文中的控制流程图</summary><a href="assets/figures/control-loop.webp"><img loading="lazy" src="assets/figures/control-loop.webp" width="1601" height="1259" alt="RoC 控制流程图，展示监控、策略执行和事件触发的智能体审核"></a></details></div>
+<section id="method" class="wrap section method"><div><p class="eyebrow">Method</p><h2>How RoC works</h2></div>
+<div><p class="intro">After a grasp, should the arm move to the drawer or try picking up the block again? A task-state monitor reads recent images alongside a record of verified outcomes to track progress and predict the next subtask.</p><div class="flow"><div><b>Execute</b><p>The policy proposes a short sequence of actions. The robot executes its first steps.</p></div><div><b>Monitor</b><p>The monitor estimates progress and flags a possible transition, an anomaly, or a critical contact event.</p></div><div><b>Review</b><p>The agent can approve an action, repair a movement, or revise the plan before returning control to the policy.</p></div></div><details><summary>View the control-loop diagram</summary><a href="assets/figures/control-loop.webp"><img loading="lazy" src="assets/figures/control-loop.webp" width="1601" height="1259" alt="RoC control loop showing the policy, task-state monitor, and event-triggered agent review."></a></details></div>
 </section>
 <section id="real" class="gallery pale"><div class="wrap section">
-<p class="eyebrow">Real-world experiments</p><h2>真机实验</h2><p class="section-intro">在 SO-ARM101 上，机器人要记住物体藏在哪里，也要能在抓空后重新尝试。三项任务各测试 10 次，RoC 完成 22 次，纯策略完成 9 次。</p>
-<div class="viewer" data-gallery="real"><div class="screen"><video controls muted playsinline preload="none" poster="assets/media/real-drawer.webp" src="assets/media/real-drawer.mp4" aria-label="抽屉分类实验"></video><p class="caption" aria-live="polite">记住颜色与抽屉的对应关系，把新出现的积木放回正确层。RoC 成功 7/10 次。</p></div><div class="clips" role="group" aria-label="真机实验视频">
-<button type="button" data-clip="real-drawer" aria-pressed="true">抽屉分类</button>
-<button type="button" data-clip="real-reveal" aria-pressed="false">遮盖与揭示</button>
-<button type="button" data-clip="real-cleanup" aria-pressed="false">桌面整理</button>
-<button type="button" data-clip="real-repair" aria-pressed="false">抓取失败后的纠正</button>
-<button type="button" data-clip="real-revision" aria-pressed="false">抽屉关闭后的计划修订</button>
-<button type="button" data-clip="real-comparison" aria-pressed="false">与 GPT-as-Policy 的对照</button></div></div></div></section>
-<section id="sim" class="gallery dark"><div class="wrap section"><p class="eyebrow">Simulation experiments</p><h2>仿真实验</h2><p class="section-intro">在 RMBench 的九项任务中，每项各运行 30 次。RoC 平均成功率为 99.6%，GPT-as-Policy 为 75.6%，直接控制为 71.9%。</p>
-<div class="viewer" data-gallery="sim"><div class="screen"><video controls muted playsinline preload="none" poster="assets/media/sim-comparison.webp" src="assets/media/sim-comparison.mp4" aria-label="RMBench 方法对照"></video><p class="caption" aria-live="polite">从方块排序到电池任务，对照三种控制方法的动作和推理调用。</p></div><div class="clips" role="group" aria-label="仿真实验视频">
-<button type="button" data-clip="sim-comparison" aria-pressed="true">三种控制方法对照</button>
-<button type="button" data-clip="sim-repair" aria-pressed="false">重新抓取红色方块</button>
-<button type="button" data-clip="sim-revision" aria-pressed="false">根据空托盘修订目标</button>
-<button type="button" data-clip="sim-events" aria-pressed="false">三类事件的消融实验</button></div></div>
+<p class="eyebrow">SO-ARM101</p><h2>Real-robot experiments</h2><p class="section-intro">The arm must remember where objects were hidden and recover when a grasp fails. Across ten trials per task, RoC completed 22 of 30 trials. The policy alone completed nine.</p>
+<div class="viewer" data-gallery="real"><div class="screen"><video controls muted playsinline preload="none" poster="assets/media/real-drawer.webp" src="assets/media/real-drawer.mp4" aria-label="Drawer Sorting experiment"></video><p class="caption" aria-live="polite">The arm remembers which drawer matches each color, then puts a new block in the correct drawer. RoC succeeded in 7 of 10 trials.</p></div><div class="clips" role="group" aria-label="Real-robot experiment videos">
+<button type="button" data-clip="real-drawer" aria-pressed="true">Drawer sorting</button>
+<button type="button" data-clip="real-reveal" aria-pressed="false">Cover and reveal</button>
+<button type="button" data-clip="real-cleanup" aria-pressed="false">Tabletop cleanup</button>
+<button type="button" data-clip="real-repair" aria-pressed="false">Recovering a failed grasp</button>
+<button type="button" data-clip="real-revision" aria-pressed="false">Revising the plan after closing a drawer</button>
+<button type="button" data-clip="real-comparison" aria-pressed="false">Comparing RoC and GPT-as-Policy</button></div></div></div></section>
+<section id="sim" class="gallery dark"><div class="wrap section"><p class="eyebrow">RMBench</p><h2>Simulation experiments</h2><p class="section-intro">Each of nine tasks was tested in 30 trials per method. RoC averaged 99.6% success, compared with 75.6% for GPT-as-Policy and 71.9% for Direct Control.</p>
+<div class="viewer" data-gallery="sim"><div class="screen"><video controls muted playsinline preload="none" poster="assets/media/sim-comparison.webp" src="assets/media/sim-comparison.mp4" aria-label="Comparison of three methods on RMBench"></video><p class="caption" aria-live="polite">Compare the actions and reasoning calls of three methods on block ranking, battery handling, and other RMBench tasks.</p></div><div class="clips" role="group" aria-label="Simulation experiment videos">
+<button type="button" data-clip="sim-comparison" aria-pressed="true">Three control methods</button>
+<button type="button" data-clip="sim-repair" aria-pressed="false">Regrasping the red block</button>
+<button type="button" data-clip="sim-revision" aria-pressed="false">Replanning for an empty tray</button>
+<button type="button" data-clip="sim-events" aria-pressed="false">Ablating the three event triggers</button></div></div>
 </div></section>
-<section class="wrap section paper" id="paper"><div><p class="eyebrow">Paper &amp; authors</p><h2>论文与资料</h2></div><div><h3 lang="en">Reasoning on Call: Efficient Agentic Robot Control for Long-Horizon Robot Manipulation</h3><p lang="en">Zilang Cen, Chao Tang, Fangcheng Liu, Weishi Mi, Wei Hao, JiaYu Xu, Dehao Huang, Yehui Tang, Xiaohui Cui, Tingguang Li, Xiaoyuan Zhang</p><p>武汉大学 · 中关村学院 · Samsung Robotics eXperience · 三星中国研究院（北京） · 南方科技大学</p><div class="actions"><a class="btn ink" href="https://arxiv.org/abs/2611.26341">arXiv 论文</a><a class="btn line" href="assets/papers/roc-appendix.pdf">实验附录 PDF</a></div><p class="credit">实拍图节选自论文图 6，方法图取自图 2。实验片段取自作者提供的演示视频。</p></div></section>
-</main><footer><div class="wrap"><b>RoC</b><span>Reasoning on Call · 2026</span><a href="#main">回到顶部</a></div></footer>
+<section class="wrap section paper" id="paper"><div><p class="eyebrow">arXiv · 2026</p><h2>Paper and authors</h2></div><div><h3 lang="en">Reasoning on Call: Efficient Agentic Robot Control for Long-Horizon Robot Manipulation</h3><p lang="en">Zilang Cen, Chao Tang, Fangcheng Liu, Weishi Mi, Wei Hao, JiaYu Xu, Dehao Huang, Yehui Tang, Xiaohui Cui, Tingguang Li, Xiaoyuan Zhang</p><p>Wuhan University · Zhongguancun Academy · Samsung Robotics eXperience · Samsung R&D Institute China–Beijing · Southern University of Science and Technology</p><div class="actions"><a class="btn ink" href="https://arxiv.org/abs/2611.26341">Paper on arXiv</a><a class="btn line" href="assets/papers/roc-appendix.pdf">Supplementary PDF</a></div><p class="credit">The robot photograph and control diagram are from Figures 6 and 2 of the paper. Clips are excerpts from the authors’ demonstration video.</p></div></section>
+</main><footer><div class="wrap"><b>RoC</b><span>Reasoning on Call · 2026</span><a href="#main">Back to top</a></div></footer>
 </body></html>

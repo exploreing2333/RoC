@@ -1,14 +1,14 @@
 const descriptions = {
-  'real-drawer': '记住颜色与抽屉的对应关系，把新出现的积木放回正确层。RoC 成功 7/10 次。',
-  'real-reveal': '记住三块积木的随机位置，用杯子依次盖住它们，再按红、蓝、黄的顺序揭开。RoC 成功 8/10 次。',
-  'real-cleanup': '将电源适配器、两卷胶带和手持风扇收入橙色盒子。RoC 成功 7/10 次。',
-  'real-repair': '第一次抓取失败后，智能体让夹爪重新对齐红色方块，再将它放入下层抽屉。',
-  'real-revision': '看到抽屉已经关闭，智能体将下一步改为等待新积木。',
-  'real-comparison': '同屏查看两种方法在三项任务中的代表性轨迹。画面标注为该次运行的耗时和 Token 用量。',
-  'sim-comparison': '从方块排序到电池任务，对照三种控制方法的动作和推理调用。',
-  'sim-repair': '抓取发生偏差后，智能体指导机械臂重抓中间托盘中的红色方块。',
-  'sim-revision': '智能体识别到左侧托盘空闲，根据当前状态修改放置目标。',
-  'sim-events': '依次查看子任务切换、进度异常、关键接触三类事件对执行的影响。'
+  'real-drawer': 'The arm remembers which drawer matches each color, then puts a new block in the correct drawer. RoC succeeded in 7 of 10 trials.',
+  'real-reveal': 'The arm memorizes the block locations, covers them with cups, then reveals red, blue, and yellow in order. RoC succeeded in 8 of 10 trials.',
+  'real-cleanup': 'The arm packs a power adapter, two rolls of tape, and a handheld fan into the orange box. RoC succeeded in 7 of 10 trials.',
+  'real-repair': 'After the first grasp fails, the agent realigns the gripper with the red block and the arm places it in the bottom drawer.',
+  'real-revision': 'The agent sees that the drawer is already closed and revises the next subtask to waiting for a new block.',
+  'real-comparison': 'Compare representative runs on the three tasks. The time and token counts shown on screen apply to the individual runs.',
+  'sim-comparison': 'Compare the actions and reasoning calls of three methods on block ranking, battery handling, and other RMBench tasks.',
+  'sim-repair': 'After a misaligned grasp, the agent guides the arm to pick up the red block again from the center tray.',
+  'sim-revision': 'The agent notices that the left tray is empty and changes the placement target to match the current scene.',
+  'sim-events': 'See how removing subtask transition, progress anomaly, and critical contact triggers affects execution.'
 };
 for (const gallery of document.querySelectorAll('[data-gallery]')) {
   const video = gallery.querySelector('video');
