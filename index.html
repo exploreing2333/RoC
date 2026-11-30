@@ -13,7 +13,7 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a2528'/%3E%3Cpath d='M12 46L27 18h8L20 46zm16 0l15-28h8L36 46z' fill='%23c9ed85'/%3E%3C/svg%3E"
     />
-    <link rel="stylesheet" href="style.css?v=7" />
+    <link rel="stylesheet" href="style.css?v=8" />
     <script src="site.js?v=7" defer></script>
   </head>
   <body>
@@ -88,25 +88,79 @@
           </figure>
         </div>
       </section>
-      <div class="results">
-        <div class="wrap numbers">
-          <div>
-            <strong>99.6<small>%</small></strong
-            ><span>Task success in the RMBench agent-based comparison</span>
-          </div>
-          <div>
-            <strong>65.3<small>%</small></strong
-            ><span
-              >Lower token consumption per episode than GPT-as-Policy on
-              RMBench</span
+      <section id="results" class="results" aria-labelledby="results-heading">
+        <div class="wrap">
+          <h2 id="results-heading">RMBench simulation results</h2>
+          <p class="results-intro" id="results-scope">
+            Averages across nine tasks, with 30 independent trials per task for
+            each method.
+          </p>
+          <table
+            aria-labelledby="results-heading"
+            aria-describedby="results-scope results-note"
+          >
+            <thead>
+              <tr>
+                <th scope="col">Method</th>
+                <th scope="col">Success rate</th>
+                <th scope="col">
+                  Tokens per episode <span>(×10<sup>4</sup>)</span>
+                </th>
+                <th scope="col">Execution time <span>(min)</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="roc-result">
+                <th scope="row">RoC</th>
+                <td>99.6%</td>
+                <td>288.3</td>
+                <td>16.12</td>
+              </tr>
+              <tr>
+                <th scope="row">GPT-as-Policy</th>
+                <td>75.6%</td>
+                <td>830.3</td>
+                <td>24.76</td>
+              </tr>
+              <tr>
+                <th scope="row">Direct Control</th>
+                <td>71.9%</td>
+                <td>1,845.1</td>
+                <td>101.99</td>
+              </tr>
+            </tbody>
+            <tbody class="relative-results">
+              <tr>
+                <th scope="row">RoC vs. GPT-as-Policy</th>
+                <td>+24.0 pp</td>
+                <td>−65.3%</td>
+                <td>−34.9%</td>
+              </tr>
+              <tr>
+                <th scope="row">RoC vs. Direct Control</th>
+                <td>+27.7 pp</td>
+                <td>−84.4%</td>
+                <td>−84.2%</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="results-note" id="results-note">
+            Success-rate gains are in percentage points (pp). Token and time
+            reductions are relative to each baseline.
+            <a
+              class="source"
+              href="assets/papers/roc-paper-and-supplement.pdf#page=6"
+              >Table 1</a
             >
-          </div>
-          <div>
-            <strong>73.3<small>%</small></strong
-            ><span>Task success across three real-robot tasks</span>
-          </div>
+            ·
+            <a
+              class="source"
+              href="assets/papers/roc-paper-and-supplement.pdf#page=11"
+              >Supplement, Table 2</a
+            >
+          </p>
         </div>
-      </div>
+      </section>
       <section id="method" class="wrap section">
         <p class="eyebrow">Method overview</p>
         <h2>Online task-state monitor</h2>
@@ -196,7 +250,7 @@
           </figure>
         </details>
       </section>
-      <section id="sim" class="gallery dark">
+      <section id="sim" class="gallery">
         <div class="wrap section">
           <p class="eyebrow">RMBench</p>
           <h2>Simulation evaluation</h2>
@@ -301,7 +355,7 @@
           </div>
         </div>
       </section>
-      <section id="real" class="gallery pale">
+      <section id="real" class="gallery">
         <div class="wrap section">
           <p class="eyebrow">SO-ARM101</p>
           <h2>Real-robot evaluation</h2>
