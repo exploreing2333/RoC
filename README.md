@@ -6,4 +6,4 @@ Research project website for *Reasoning on Call: Efficient Agentic Robot Control
 
 Run `python3 -m http.server 8000` from the repository root and open `http://localhost:8000`. GitHub Pages serves the repository root from the `gh-pages` branch. To prepare a standalone static export, run `python3 build.py` and serve `dist/`.
 
-The GIFs are excerpts from the authors’ project presentation. The still control-loop diagram (Figure 2) is from [the paper by Zilang Cen et al.](https://arxiv.org/html/2611.26341v1), licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+The GIFs are excerpts from the authors’ project presentation. The still control-loop diagram (Figure 2) is from [the paper](https://arxiv.org/html/2611.26341v1), licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

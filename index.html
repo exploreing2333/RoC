@@ -13,8 +13,8 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a2528'/%3E%3Cpath d='M12 46L27 18h8L20 46zm16 0l15-28h8L36 46z' fill='%23c9ed85'/%3E%3C/svg%3E"
     />
-    <link rel="stylesheet" href="style.css?v=8" />
-    <script src="site.js?v=7" defer></script>
+    <link rel="stylesheet" href="style.css?v=9" />
+    <script src="site.js?v=8" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -267,6 +267,7 @@
           <div class="viewer" data-gallery="sim">
             <div class="screen">
               <video
+                id="sim-player"
                 controls
                 muted
                 playsinline
@@ -289,12 +290,38 @@
                 type="button"
                 data-clip="sim-comparison"
                 aria-pressed="true"
+                aria-controls="sim-player"
               >
-                Agent-based methods
+                <img
+                  src="assets/media/sim-comparison-thumb.webp"
+                  width="216"
+                  height="128"
+                  loading="lazy"
+                  alt=""
+                />
+                <span class="clip-copy">
+                  <span class="clip-name">Agent-based methods</span>
+                  <time datetime="PT16.5S" aria-hidden="true">0:16</time>
+                </span>
               </button>
 
-              <button type="button" data-clip="sim-events" aria-pressed="false">
-                Ablation of event triggers
+              <button
+                type="button"
+                data-clip="sim-events"
+                aria-pressed="false"
+                aria-controls="sim-player"
+              >
+                <img
+                  src="assets/media/sim-events-thumb.webp"
+                  width="216"
+                  height="128"
+                  loading="lazy"
+                  alt=""
+                />
+                <span class="clip-copy">
+                  <span class="clip-name">Ablation of event triggers</span>
+                  <time datetime="PT28S" aria-hidden="true">0:28</time>
+                </span>
               </button>
             </div>
           </div>
@@ -372,6 +399,7 @@
           <div class="viewer" data-gallery="real">
             <div class="screen">
               <video
+                id="real-player"
                 controls
                 muted
                 playsinline
@@ -398,43 +426,95 @@
               role="group"
               aria-label="Real-robot experiment videos"
             >
-              <button type="button" data-clip="real-drawer" aria-pressed="true">
-                Drawer Sorting
+              <button
+                type="button"
+                data-clip="real-drawer"
+                aria-pressed="true"
+                aria-controls="real-player"
+              >
+                <img
+                  src="assets/media/real-drawer-thumb.webp"
+                  width="216"
+                  height="128"
+                  loading="lazy"
+                  alt=""
+                />
+                <span class="clip-copy">
+                  <span class="clip-name">Drawer Sorting</span>
+                  <time datetime="PT16S" aria-hidden="true">0:16</time>
+                </span>
               </button>
               <button
                 type="button"
                 data-clip="real-reveal"
                 aria-pressed="false"
+                aria-controls="real-player"
               >
-                Cover and Reveal
+                <img
+                  src="assets/media/real-reveal-thumb.webp"
+                  width="216"
+                  height="128"
+                  loading="lazy"
+                  alt=""
+                />
+                <span class="clip-copy">
+                  <span class="clip-name">Cover and Reveal</span>
+                  <time datetime="PT16S" aria-hidden="true">0:16</time>
+                </span>
               </button>
               <button
                 type="button"
                 data-clip="real-cleanup"
                 aria-pressed="false"
+                aria-controls="real-player"
               >
-                Tabletop Cleanup
+                <img
+                  src="assets/media/real-cleanup-thumb.webp"
+                  width="216"
+                  height="128"
+                  loading="lazy"
+                  alt=""
+                />
+                <span class="clip-copy">
+                  <span class="clip-name">Tabletop Cleanup</span>
+                  <time datetime="PT16S" aria-hidden="true">0:16</time>
+                </span>
               </button>
               <button
                 type="button"
                 data-clip="real-repair"
                 aria-pressed="false"
+                aria-controls="real-player"
               >
-                Execution repair
+                <img
+                  src="assets/media/real-repair-thumb.webp"
+                  width="216"
+                  height="128"
+                  loading="lazy"
+                  alt=""
+                />
+                <span class="clip-copy">
+                  <span class="clip-name">Execution repair</span>
+                  <time datetime="PT12S" aria-hidden="true">0:12</time>
+                </span>
               </button>
               <button
                 type="button"
                 data-clip="real-revision"
                 aria-pressed="false"
+                aria-controls="real-player"
               >
-                Plan revision
-              </button>
-              <button
-                type="button"
-                data-clip="real-comparison"
-                aria-pressed="false"
-              >
-                Comparing RoC and GPT-as-Policy
+                <img
+                  src="assets/media/real-revision-thumb.webp"
+                  width="216"
+                  height="128"
+                  loading="lazy"
+                  alt=""
+                />
+                <span class="clip-copy">
+                  <span class="clip-name">Plan revision</span>
+                  <time datetime="PT12.75S" aria-hidden="true">0:12</time>
+                </span>
               </button>
             </div>
           </div>
@@ -448,22 +528,13 @@
       <section class="wrap section paper" id="paper">
         <div>
           <p class="eyebrow">arXiv · 2026</p>
-          <h2>Paper and authors</h2>
+          <h2>Paper and supplement</h2>
         </div>
         <div>
-          <h3 lang="en">
+          <h3>
             Reasoning on Call: Efficient Agentic Robot Control for Long-Horizon
             Robot Manipulation
           </h3>
-          <p lang="en">
-            Zilang Cen, Chao Tang, Fangcheng Liu, Weishi Mi, Wei Hao, JiaYu Xu,
-            Dehao Huang, Yehui Tang, Xiaohui Cui, Tingguang Li, Xiaoyuan Zhang
-          </p>
-          <p>
-            Wuhan University · Zhongguancun Academy · Samsung Robotics
-            eXperience · Samsung R&D Institute China–Beijing · Southern
-            University of Science and Technology
-          </p>
           <div class="actions">
             <a class="btn ink" href="assets/papers/roc-paper-and-supplement.pdf"
               >Paper + supplement (PDF)</a
@@ -472,11 +543,11 @@
             >
           </div>
           <p class="credit">
-            The framework animations are excerpts from the authors’ original
-            presentation. Figure 2 is from the paper by Zilang Cen et al.
+            The framework animations are excerpts from the project presentation.
+            Figure 2 is reproduced from the paper under
             <a href="https://creativecommons.org/licenses/by-sa/4.0/"
               >CC BY-SA 4.0</a
-            >. Experiment footage is from the authors’ demonstration video and
+            >. Experiment footage comes from the project demonstration and
             RMBench trajectory recordings.
           </p>
         </div>
