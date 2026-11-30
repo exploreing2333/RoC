@@ -1,48 +1,401 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#1a2528">
-  <meta name="description" content="Reasoning on Call pairs a low-level robot policy with on-demand reasoning. Watch experiments on the SO-ARM101 robot and in RMBench simulation.">
-  <title>RoC · Reasoning on Call</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a2528'/%3E%3Cpath d='M12 46L27 18h8L20 46zm16 0l15-28h8L36 46z' fill='%23c9ed85'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css"><script src="site.js" defer></script>
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap bar"><a class="brand" href="#main" aria-label="RoC home"><i class="mark" aria-hidden="true"></i>RoC</a><nav aria-label="Main navigation"><a href="#method">Method</a><a href="#real">Real robot</a><a href="#sim">Simulation</a><a href="#paper">Paper</a></nav></div></header>
-<main id="main">
-<section class="hero"><div class="wrap hero-grid">
-  <div class="hero-copy"><p class="kicker"><span></span>Long-horizon robot manipulation</p>
-  <h1>Reasoning<br><em>on Call.</em></h1>
-  <h2>When should a robot stop and think?</h2><p class="lede">A policy handles routine motion. When a grasp slips, progress stalls, or the next goal is unclear, RoC calls a reasoning agent to decide what to do next.</p>
-  <div class="actions"><a class="btn bright" href="#real"><span class="play" aria-hidden="true"></span>Watch experiments</a><a class="btn outline" href="assets/papers/roc-paper-and-supplement.pdf">Read the paper</a></div></div>
-  <figure class="hero-figure"><div class="hero-frame"><img src="assets/figures/tabletop-cleanup.webp" width="688" height="516" alt="A white SO-ARM101 gripper reaches across a tabletop toward an orange storage box and a handheld fan."><span class="crop tl"></span><span class="crop br"></span></div><figcaption><b>SO-ARM101</b><span>Tabletop cleanup · Real robot</span></figcaption></figure>
-</div></section>
-<div class="results"><div class="wrap numbers">
-  <div><strong>73.3<small>%</small></strong><span>Success across three real-robot tasks</span></div>
-  <div><strong>99.6<small>%</small></strong><span>Success across nine RMBench tasks</span></div>
-  <div><strong>65.3<small>%</small></strong><span>Fewer tokens than GPT-as-Policy</span></div>
-</div></div>
-<section id="method" class="wrap section method"><div><p class="eyebrow">Method</p><h2>How RoC works</h2></div>
-<div><p class="intro">After a grasp, should the arm move to the drawer or try picking up the block again? A task-state monitor reads recent images alongside a record of verified outcomes to track progress and predict the next subtask.</p><div class="flow"><div><b>Execute</b><p>The policy proposes a short sequence of actions. The robot executes its first steps.</p></div><div><b>Monitor</b><p>The monitor estimates progress and flags a possible transition, an anomaly, or a critical contact event.</p></div><div><b>Review</b><p>The agent can approve an action, repair a movement, or revise the plan before returning control to the policy.</p></div></div><details><summary>View the control-loop diagram</summary><a href="assets/figures/control-loop.webp"><img loading="lazy" src="assets/figures/control-loop.webp" width="1601" height="1259" alt="RoC control loop showing the policy, task-state monitor, and event-triggered agent review."></a></details></div>
-</section>
-<section id="real" class="gallery pale"><div class="wrap section">
-<p class="eyebrow">SO-ARM101</p><h2>Real-robot experiments</h2><p class="section-intro">The arm must remember where objects were hidden and recover when a grasp fails. Across ten trials per task, RoC completed 22 of 30 trials. The policy alone completed nine.</p>
-<div class="viewer" data-gallery="real"><div class="screen"><video controls muted playsinline preload="none" poster="assets/media/real-drawer.webp" src="assets/media/real-drawer.mp4" aria-label="Drawer Sorting experiment"></video><p class="caption" aria-live="polite">The arm remembers which drawer matches each color, then puts a new block in the correct drawer. RoC succeeded in 7 of 10 trials.</p></div><div class="clips" role="group" aria-label="Real-robot experiment videos">
-<button type="button" data-clip="real-drawer" aria-pressed="true">Drawer sorting</button>
-<button type="button" data-clip="real-reveal" aria-pressed="false">Cover and reveal</button>
-<button type="button" data-clip="real-cleanup" aria-pressed="false">Tabletop cleanup</button>
-<button type="button" data-clip="real-repair" aria-pressed="false">Recovering a failed grasp</button>
-<button type="button" data-clip="real-revision" aria-pressed="false">Revising the plan after closing a drawer</button>
-<button type="button" data-clip="real-comparison" aria-pressed="false">Comparing RoC and GPT-as-Policy</button></div></div></div></section>
-<section id="sim" class="gallery dark"><div class="wrap section"><p class="eyebrow">RMBench</p><h2>Simulation experiments</h2><p class="section-intro">Each of nine tasks was tested in 30 trials per method. RoC averaged 99.6% success, compared with 75.6% for GPT-as-Policy and 71.9% for Direct Control.</p>
-<div class="viewer" data-gallery="sim"><div class="screen"><video controls muted playsinline preload="none" poster="assets/media/sim-comparison.webp" src="assets/media/sim-comparison.mp4" aria-label="Comparison of three methods on RMBench"></video><p class="caption" aria-live="polite">Compare the actions and reasoning calls of three methods on block ranking, battery handling, and other RMBench tasks.</p></div><div class="clips" role="group" aria-label="Simulation experiment videos">
-<button type="button" data-clip="sim-comparison" aria-pressed="true">Three control methods</button>
-<button type="button" data-clip="sim-repair" aria-pressed="false">Regrasping the red block</button>
-<button type="button" data-clip="sim-revision" aria-pressed="false">Replanning for an empty tray</button>
-<button type="button" data-clip="sim-events" aria-pressed="false">Ablating the three event triggers</button></div></div>
-</div></section>
-<section class="wrap section paper" id="paper"><div><p class="eyebrow">arXiv · 2026</p><h2>Paper and authors</h2></div><div><h3 lang="en">Reasoning on Call: Efficient Agentic Robot Control for Long-Horizon Robot Manipulation</h3><p lang="en">Zilang Cen, Chao Tang, Fangcheng Liu, Weishi Mi, Wei Hao, JiaYu Xu, Dehao Huang, Yehui Tang, Xiaohui Cui, Tingguang Li, Xiaoyuan Zhang</p><p>Wuhan University · Zhongguancun Academy · Samsung Robotics eXperience · Samsung R&D Institute China–Beijing · Southern University of Science and Technology</p><div class="actions"><a class="btn ink" href="assets/papers/roc-paper-and-supplement.pdf">Paper + supplement (PDF)</a><a class="btn line" href="https://arxiv.org/abs/2611.26341">arXiv record</a></div><p class="credit">The robot photograph and control diagram are from Figures 6 and 2 of the paper. Clips are excerpts from the authors’ demonstration video.</p></div></section>
-</main><footer><div class="wrap"><b>RoC</b><span>Reasoning on Call · 2026</span><a href="#main">Back to top</a></div></footer>
-</body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#1a2528" />
+    <meta
+      name="description"
+      content="Reasoning on Call pairs a low-level robot policy with on-demand reasoning. Watch experiments on the SO-ARM101 robot and in RMBench simulation."
+    />
+    <title>RoC · Reasoning on Call</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a2528'/%3E%3Cpath d='M12 46L27 18h8L20 46zm16 0l15-28h8L36 46z' fill='%23c9ed85'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="style.css?v=4" />
+    <script src="site.js?v=4" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wrap bar">
+        <a class="brand" href="#main" aria-label="RoC home"
+          ><i class="mark" aria-hidden="true"></i>RoC</a
+        >
+        <nav aria-label="Main navigation">
+          <a href="#method">Method</a><a href="#sim">Simulation</a
+          ><a href="#real">Real robot</a><a href="#paper">Paper</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="kicker">
+              <span></span
+              ><a href="https://arxiv.org/abs/2611.26341"
+                >arXiv:2611.26341 · Robotics</a
+              >
+            </p>
+            <h1>Reasoning<br /><em>on Call</em></h1>
+            <h2>
+              Efficient Agentic Robot Control for Long-Horizon Robot
+              Manipulation
+            </h2>
+            <p class="lede">
+              RoC uses an <strong>online task-state monitor</strong> to
+              coordinate a low-level policy and a reasoning agent. From temporal
+              visual observations and ordered interaction memory, the monitor
+              estimates progress within the active subtask and predicts its
+              successor. Progress anomalies, transition requests, and critical
+              contact events trigger agent review for
+              <strong>execution repair</strong>, <strong>plan revision</strong>,
+              or both.
+            </p>
+            <div class="actions">
+              <a id="watch-method" class="btn bright" href="#method"
+                ><span class="play" aria-hidden="true"></span>Watch method
+                video</a
+              ><a
+                class="btn outline"
+                href="assets/papers/roc-paper-and-supplement.pdf"
+                >Read the paper</a
+              >
+            </div>
+          </div>
+          <figure class="hero-figure">
+            <div class="hero-frame">
+              <video
+                id="hero-video"
+                controls
+                muted
+                playsinline
+                loop
+                preload="metadata"
+                poster="assets/media/sim-hero.webp"
+                src="assets/media/sim-hero.mp4"
+                aria-label="Battery Try simulation: RoC recovers the dropped batteries"
+              ></video>
+            </div>
+            <figcaption>
+              <b>RMBench · Battery Try</b
+              ><span>RoC recovers the batteries and activates the meter.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+      <div class="results">
+        <div class="wrap numbers">
+          <div>
+            <strong>99.6<small>%</small></strong
+            ><span>Task success in the RMBench agent-based comparison</span>
+          </div>
+          <div>
+            <strong>65.3<small>%</small></strong
+            ><span
+              >Lower token consumption per episode than GPT-as-Policy on
+              RMBench</span
+            >
+          </div>
+          <div>
+            <strong>73.3<small>%</small></strong
+            ><span>Task success across three real-robot tasks</span>
+          </div>
+        </div>
+      </div>
+      <section id="method" class="wrap section">
+        <p class="eyebrow">Method overview</p>
+        <h2>Online task-state monitoring</h2>
+        <div class="method-layout">
+          <figure class="overview-film">
+            <video
+              id="method-video"
+              controls
+              muted
+              playsinline
+              preload="none"
+              src="assets/media/method-overview.mp4"
+              poster="assets/media/method-overview.webp"
+              aria-label="Animated overview of the RoC control loop"
+            ></video>
+            <figcaption>
+              <b>RoC control loop</b
+              ><span
+                >Animated walkthrough of
+                <a class="source" href="assets/figures/control-loop.webp"
+                  >Figure 2</a
+                >.</span
+              >
+            </figcaption>
+          </figure>
+          <dl class="method-notes">
+            <div>
+              <dt>Visual history and interaction memory</dt>
+              <dd>
+                The monitor samples earlier observations sparsely and the active
+                subtask more densely. Ordered memory records the outcomes of
+                verified interactions.
+              </dd>
+            </div>
+            <div>
+              <dt>Progress and successor prediction</dt>
+              <dd>
+                The monitor estimates subtask progress and the probability of a
+                transition request. When that probability crosses the threshold,
+                it proposes the next subtask or task termination.
+              </dd>
+            </div>
+            <div>
+              <dt>Event-triggered agent intervention</dt>
+              <dd>
+                After the agent approves the first subtask, the policy executes
+                action prefixes between reviews. An event triggers review of the
+                proposed actions and any requested transition. Verified outcomes
+                govern memory updates and subtask transitions.
+              </dd>
+            </div>
+          </dl>
+        </div>
+        <div class="case-studies">
+          <figure>
+            <h3>Execution repair</h3>
+            <video
+              controls
+              muted
+              playsinline
+              preload="none"
+              poster="assets/media/sim-repair.webp"
+              src="assets/media/sim-repair.mp4"
+              aria-label="Execution repair with and without local refinement in Swap Blocks"
+            ></video>
+            <figcaption>
+              In Swap Blocks, the agent refines a misaligned grasp, transfers
+              the block from the middle tray to the left tray, and returns
+              control to the policy.
+              <a
+                class="source"
+                href="assets/papers/roc-paper-and-supplement.pdf#page=12"
+                >Supplement, Figure 1</a
+              >
+            </figcaption>
+          </figure>
+          <figure>
+            <h3>Plan revision</h3>
+            <video
+              controls
+              muted
+              playsinline
+              preload="none"
+              poster="assets/media/sim-revision.webp"
+              src="assets/media/sim-revision.mp4"
+              aria-label="Plan revision in Swap Blocks"
+            ></video>
+            <figcaption>
+              The monitor proposes a transfer from the right tray to the right
+              tray. The agent revises the successor to a middle-to-left
+              transfer, which the policy then executes.
+              <a
+                class="source"
+                href="assets/papers/roc-paper-and-supplement.pdf#page=12"
+                >Supplement, Figure 2</a
+              >
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+      <section id="sim" class="gallery dark">
+        <div class="wrap section">
+          <p class="eyebrow">RMBench</p>
+          <h2>Simulation evaluation</h2>
+          <p class="section-intro">
+            In the agent-based comparison, each method ran 30 trials on each of
+            nine tasks. Average success rates were 99.6% for RoC, 75.6% for
+            GPT-as-Policy, and 71.9% for Direct Control.
+            <a
+              class="source"
+              href="assets/papers/roc-paper-and-supplement.pdf#page=6"
+              >Table 1</a
+            >
+          </p>
+          <div class="viewer" data-gallery="sim">
+            <div class="screen">
+              <video
+                controls
+                muted
+                playsinline
+                preload="none"
+                poster="assets/media/sim-comparison.webp"
+                src="assets/media/sim-comparison.mp4"
+                aria-label="Comparison of three methods on RMBench"
+              ></video>
+              <p class="caption" aria-live="polite">
+                The video compares Direct Control, GPT-as-Policy, and RoC on
+                Blocks Ranking Try, Put Back Block, Battery Try, and Swap T.
+              </p>
+            </div>
+            <div
+              class="clips"
+              role="group"
+              aria-label="Simulation experiment videos"
+            >
+              <button
+                type="button"
+                data-clip="sim-comparison"
+                aria-pressed="true"
+              >
+                Agent-based methods
+              </button>
+
+              <button type="button" data-clip="sim-events" aria-pressed="false">
+                Ablation of event triggers
+              </button>
+            </div>
+          </div>
+          <p class="protocol">
+            The reported configurations use GPT-6.1 Sol (xhigh) for RoC and
+            GPT-6 Astra (xhigh) for both agent-based baselines.
+            <a
+              class="source"
+              href="assets/papers/roc-paper-and-supplement.pdf#page=11"
+              >Supplement §1.2</a
+            >
+          </p>
+        </div>
+      </section>
+      <section id="real" class="gallery pale">
+        <div class="wrap section">
+          <p class="eyebrow">SO-ARM101</p>
+          <h2>Real-robot evaluation</h2>
+          <p class="section-intro">
+            Across three tabletop tasks with 10 trials each, RoC succeeded in 22
+            of 30 trials (73.3%). Policy Only succeeded in 9 of 30 (30.0%), and
+            Policy + History + Monitor in 17 of 30 (56.7%).
+            <a
+              class="source"
+              href="assets/papers/roc-paper-and-supplement.pdf#page=8"
+              >Figure 6</a
+            >
+          </p>
+          <div class="viewer" data-gallery="real">
+            <div class="screen">
+              <video
+                controls
+                muted
+                playsinline
+                preload="none"
+                poster="assets/media/real-drawer.webp?v=annotated"
+                src="assets/media/real-drawer.mp4?v=annotated"
+                aria-label="Drawer Sorting experiment"
+              >
+                <track
+                  kind="chapters"
+                  srclang="en"
+                  label="Annotated task stages"
+                  src="assets/chapters/real-drawer.vtt"
+                />
+              </video>
+              <p class="caption" aria-live="polite">
+                The arm remembers which drawer matches each color, then puts a
+                new block in the correct drawer. RoC succeeded in 7 of 10
+                trials.
+              </p>
+            </div>
+            <div
+              class="clips"
+              role="group"
+              aria-label="Real-robot experiment videos"
+            >
+              <button type="button" data-clip="real-drawer" aria-pressed="true">
+                Drawer Sorting
+              </button>
+              <button
+                type="button"
+                data-clip="real-reveal"
+                aria-pressed="false"
+              >
+                Cover and Reveal
+              </button>
+              <button
+                type="button"
+                data-clip="real-cleanup"
+                aria-pressed="false"
+              >
+                Tabletop Cleanup
+              </button>
+              <button
+                type="button"
+                data-clip="real-repair"
+                aria-pressed="false"
+              >
+                Execution repair
+              </button>
+              <button
+                type="button"
+                data-clip="real-revision"
+                aria-pressed="false"
+              >
+                Plan revision
+              </button>
+              <button
+                type="button"
+                data-clip="real-comparison"
+                aria-pressed="false"
+              >
+                Comparing RoC and GPT-as-Policy
+              </button>
+            </div>
+          </div>
+          <p class="media-note">
+            Task stages describe the footage. The progress curves in the three
+            individual task clips are the original model estimates for the
+            active subtask.
+          </p>
+        </div>
+      </section>
+      <section class="wrap section paper" id="paper">
+        <div>
+          <p class="eyebrow">arXiv · 2026</p>
+          <h2>Paper and authors</h2>
+        </div>
+        <div>
+          <h3 lang="en">
+            Reasoning on Call: Efficient Agentic Robot Control for Long-Horizon
+            Robot Manipulation
+          </h3>
+          <p lang="en">
+            Zilang Cen, Chao Tang, Fangcheng Liu, Weishi Mi, Wei Hao, JiaYu Xu,
+            Dehao Huang, Yehui Tang, Xiaohui Cui, Tingguang Li, Xiaoyuan Zhang
+          </p>
+          <p>
+            Wuhan University · Zhongguancun Academy · Samsung Robotics
+            eXperience · Samsung R&D Institute China–Beijing · Southern
+            University of Science and Technology
+          </p>
+          <div class="actions">
+            <a class="btn ink" href="assets/papers/roc-paper-and-supplement.pdf"
+              >Paper + supplement (PDF)</a
+            ><a class="btn line" href="https://arxiv.org/abs/2611.26341"
+              >arXiv record</a
+            >
+          </div>
+          <p class="credit">
+            The method animation is adapted from Figure 2 by Zilang Cen et al.
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/"
+              >CC BY-SA 4.0</a
+            >. Experiment footage is from the authors’ demonstration video and
+            RMBench trajectory recordings.
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <b>RoC</b><span>Reasoning on Call · 2026</span
+        ><a href="https://github.com/exploreing2333/RoC">GitHub</a
+        ><a href="#main">Back to top</a>
+      </div>
+    </footer>
+  </body>
+</html>
