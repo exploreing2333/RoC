@@ -589,8 +589,9 @@ footer span {
   gap: 8px 18px;
   flex-wrap: wrap;
 }
-.hero-figure figcaption span {
-  font-size: 0.86rem;
+.hero-figure .source {
+  color: var(--lime);
+  font-size: 0.85rem;
 }
 .framework {
   margin: 24px 0 30px;
@@ -646,8 +647,98 @@ footer span {
 .comparison[open] summary::after {
   transform: translate(2px, 4px) rotate(225deg);
 }
-.comparison .framework {
-  margin: 14px 0 0;
+.sim-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 20px;
+}
+.wall-toggle[hidden] {
+  display: none;
+}
+.rollout-wall {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1.6vw, 22px);
+}
+.task-comparison {
+  margin: 0;
+  min-width: 0;
+  padding: clamp(9px, 1vw, 15px);
+  border: 1px solid var(--border);
+  border-radius: var(--control-radius);
+  background: var(--surface);
+}
+.task-comparison figcaption {
+  margin: 0 0 9px;
+  font-size: clamp(1rem, 1.6vw, 1.24rem);
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+}
+.method-clips,
+.ablation-clips {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.method-clips {
+  gap: clamp(5px, 0.7vw, 10px);
+}
+.method-clips a {
+  min-width: 0;
+  display: block;
+  border-radius: 5px;
+  color: var(--dim);
+}
+.method-clips video {
+  aspect-ratio: 4/3;
+  border-radius: 5px;
+  background: #e7ede5;
+  pointer-events: none;
+}
+.method-clips span {
+  display: block;
+  margin-top: 5px;
+  font-size: 0.86rem;
+  line-height: 1.35;
+}
+.method-clips a:first-child {
+  color: var(--green);
+  font-weight: 700;
+}
+.method-clips a:hover span,
+.method-clips a:focus-visible span {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.ablation {
+  margin-top: clamp(26px, 3vw, 40px);
+}
+.ablation p {
+  color: var(--dim);
+}
+.ablation-clips {
+  gap: clamp(12px, 2vw, 24px);
+}
+.ablation-clips figure {
+  min-width: 0;
+  margin: 0;
+}
+.ablation-clips figcaption {
+  margin-bottom: 6px;
+  font-weight: 650;
+}
+@media (max-width: 760px) {
+  .rollout-wall,
+  .ablation-clips {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 420px) {
+  .method-clips span {
+    font-size: 0.78rem;
+  }
 }
 .case-studies figure {
   margin: 0;
@@ -717,11 +808,9 @@ footer span {
 .method-notes {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(18px, 3vw, 38px);
-  margin-bottom: 40px;
 }
 @media (max-width: 780px) {
   .method-notes {
     grid-template-columns: minmax(0, 1fr);
-    margin-bottom: 28px;
   }
 }
