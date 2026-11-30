@@ -9,8 +9,6 @@ const descriptions = {
     "After the first grasp fails, the agent realigns the gripper with the red block and the arm places it in the bottom drawer.",
   "real-revision":
     "The agent verifies that all drawers are closed and revises the next subtask to waiting for a new block.",
-  "real-comparison":
-    "The video compares elapsed time and token counts for the three tasks. Supplementary Table 3 reports average token consumption per episode over 10 trials per task.",
   "sim-comparison":
     "The video compares Direct Control, GPT-as-Policy, and RoC on Blocks Ranking Try, Put Back Block, Battery Try, and Swap T.",
   "sim-events":
@@ -31,7 +29,10 @@ for (const gallery of document.querySelectorAll("[data-gallery]")) {
         if (chapters) chapters.src = "assets/chapters/" + clip + ".vtt";
         video.poster = "assets/media/" + clip + ".webp" + revision;
         video.src = "assets/media/" + clip + ".mp4" + revision;
-        video.setAttribute("aria-label", control.textContent);
+        video.setAttribute(
+          "aria-label",
+          control.querySelector(".clip-name").textContent.trim(),
+        );
         caption.textContent = descriptions[clip];
       }
       video.play().catch(() => {
