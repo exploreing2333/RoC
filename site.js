@@ -51,14 +51,3 @@ document.addEventListener(
   },
   true,
 );
-
-const heroVideo = document.querySelector("#hero-video");
-if (
-  heroVideo &&
-  !location.hash &&
-  !matchMedia("(prefers-reduced-motion: reduce)").matches
-) {
-  heroVideo.play().catch(() => {
-    /* The poster and native play button remain visible. */
-  });
-}
