@@ -560,9 +560,9 @@ footer span {
 .hero-figure figcaption span {
   font-size: 0.86rem;
 }
-.method-layout {
+.method-films {
   display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(20px, 3.6vw, 55px);
   margin: 28px 0 36px;
   align-items: start;
@@ -619,13 +619,13 @@ footer span {
 }
 @media (max-width: 780px) {
   .hero-grid,
-  .method-layout {
+  .method-films {
     grid-template-columns: minmax(0, 1fr);
   }
   .hero-frame {
     max-height: none;
   }
-  .method-layout {
+  .method-films {
     margin-bottom: 27px;
   }
 }
@@ -649,5 +649,20 @@ footer span {
   }
   .clips button {
     overflow-wrap: anywhere;
+  }
+}
+
+.method-notes {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 3vw, 38px);
+  margin-bottom: 40px;
+}
+@media (max-width: 780px) {
+  .method-notes {
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: 28px;
+  }
+  .method-films {
+    gap: 20px;
   }
 }
