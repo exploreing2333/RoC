@@ -13,8 +13,8 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a2528'/%3E%3Cpath d='M12 46L27 18h8L20 46zm16 0l15-28h8L36 46z' fill='%23c9ed85'/%3E%3C/svg%3E"
     />
-    <link rel="stylesheet" href="style.css?v=9" />
-    <script src="site.js?v=8" defer></script>
+    <link rel="stylesheet" href="style.css?v=10" />
+    <script src="site.js?v=9" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -67,23 +67,21 @@
             <picture class="hero-frame">
               <source
                 media="(prefers-reduced-motion: reduce)"
-                srcset="assets/media/sim-hero.webp"
-              />
-              <source
-                media="(max-width: 560px)"
-                srcset="assets/media/sim-hero-small.gif"
+                srcset="assets/figures/reasoning-schedules-still.webp"
               />
               <img
-                src="assets/media/sim-hero.gif"
-                width="704"
-                height="484"
+                src="assets/figures/reasoning-schedules.gif"
+                width="1600"
+                height="900"
                 fetchpriority="high"
-                alt="In the Battery Try simulation, RoC recovers the dropped batteries and activates the meter."
+                alt="Four animated timelines show when RoC, GPT-as-Policy, Direct Control, and Policy Only call the reasoning agent."
               />
             </picture>
             <figcaption>
-              <b>RMBench · Battery Try</b
-              ><span>RoC recovers the batteries and activates the meter.</span>
+              <b>From frequent reasoning to reasoning on call</b>
+              <a class="source" href="assets/figures/reasoning-schedules.gif"
+                >Full-size GIF</a
+              >
             </figcaption>
           </figure>
         </div>
@@ -225,105 +223,238 @@
             </dd>
           </div>
         </dl>
-        <details class="comparison">
-          <summary>From frequent reasoning to reasoning on call</summary>
-          <figure class="framework">
-            <picture>
-              <source
-                media="(prefers-reduced-motion: reduce)"
-                srcset="assets/figures/reasoning-schedules-still.webp"
-              />
-              <img
-                src="assets/figures/reasoning-schedules.gif"
-                width="1600"
-                height="900"
-                loading="lazy"
-                alt="Four timelines compare when the agent is called in RoC, GPT-as-Policy, Direct Control, and Policy Only."
-              />
-            </picture>
-            <figcaption>
-              <b>Agent calls across four control strategies</b>
-              <a class="source" href="assets/figures/reasoning-schedules.gif"
-                >Full-size GIF</a
-              >
-            </figcaption>
-          </figure>
-        </details>
       </section>
       <section id="sim" class="gallery">
         <div class="wrap section">
           <p class="eyebrow">RMBench</p>
-          <h2>Simulation evaluation</h2>
+          <div class="sim-heading">
+            <h2>Simulation evaluation</h2>
+            <button
+              type="button"
+              class="btn line wall-toggle"
+              aria-controls="rollout-wall"
+              hidden
+            >
+              Play all clips
+            </button>
+          </div>
           <p class="section-intro">
-            In the agent-based comparison, each method ran 30 trials on each of
-            nine tasks. Average success rates were 99.6% for RoC, 75.6% for
-            GPT-as-Policy, and 71.9% for Direct Control.
-            <a
-              class="source"
-              href="assets/papers/roc-paper-and-supplement.pdf#page=6"
-              >Table 1</a
-            >
+            Each task shows the three methods on the same demonstration
+            timeline. Select a clip for a closer view.
           </p>
-          <div class="viewer" data-gallery="sim">
-            <div class="screen">
-              <video
-                id="sim-player"
-                controls
-                muted
-                playsinline
-                preload="none"
-                poster="assets/media/sim-comparison.webp"
-                src="assets/media/sim-comparison.mp4"
-                aria-label="Comparison of three methods on RMBench"
-              ></video>
-              <p class="caption" aria-live="polite">
-                The video compares Direct Control, GPT-as-Policy, and RoC on
-                Blocks Ranking Try, Put Back Block, Battery Try, and Swap T.
-              </p>
-            </div>
-            <div
-              class="clips"
-              role="group"
-              aria-label="Simulation experiment videos"
-            >
-              <button
-                type="button"
-                data-clip="sim-comparison"
-                aria-pressed="true"
-                aria-controls="sim-player"
-              >
-                <img
-                  src="assets/media/sim-comparison-thumb.webp"
-                  width="216"
-                  height="128"
-                  loading="lazy"
-                  alt=""
-                />
-                <span class="clip-copy">
-                  <span class="clip-name">Agent-based methods</span>
-                  <time datetime="PT16.5S" aria-hidden="true">0:16</time>
-                </span>
-              </button>
-
-              <button
-                type="button"
-                data-clip="sim-events"
-                aria-pressed="false"
-                aria-controls="sim-player"
-              >
-                <img
-                  src="assets/media/sim-events-thumb.webp"
-                  width="216"
-                  height="128"
-                  loading="lazy"
-                  alt=""
-                />
-                <span class="clip-copy">
-                  <span class="clip-name">Ablation of event triggers</span>
-                  <time datetime="PT28S" aria-hidden="true">0:28</time>
-                </span>
-              </button>
-            </div>
+          <div class="rollout-wall" id="rollout-wall">
+            <figure class="task-comparison">
+              <figcaption>Blocks Ranking Try</figcaption>
+              <div class="method-clips">
+                <a
+                  href="assets/media/sim-blocks-ranking-roc.mp4"
+                  aria-label="View Blocks Ranking Try with RoC"
+                >
+                  <video
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    tabindex="-1"
+                    aria-hidden="true"
+                    poster="assets/media/sim-blocks-ranking-roc.webp"
+                    src="assets/media/sim-blocks-ranking-roc.mp4"
+                  ></video>
+                  <span>RoC</span>
+                </a>
+                <a
+                  href="assets/media/sim-blocks-ranking-gpt-as-policy.mp4"
+                  aria-label="View Blocks Ranking Try with GPT-as-Policy"
+                >
+                  <video
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    tabindex="-1"
+                    aria-hidden="true"
+                    poster="assets/media/sim-blocks-ranking-gpt-as-policy.webp"
+                    src="assets/media/sim-blocks-ranking-gpt-as-policy.mp4"
+                  ></video>
+                  <span>GPT-as-Policy</span>
+                </a>
+                <a
+                  href="assets/media/sim-blocks-ranking-direct-control.mp4"
+                  aria-label="View Blocks Ranking Try with Direct Control"
+                >
+                  <video
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    tabindex="-1"
+                    aria-hidden="true"
+                    poster="assets/media/sim-blocks-ranking-direct-control.webp"
+                    src="assets/media/sim-blocks-ranking-direct-control.mp4"
+                  ></video>
+                  <span>Direct Control</span>
+                </a>
+              </div>
+            </figure>
+            <figure class="task-comparison">
+              <figcaption>Put Back Block</figcaption>
+              <div class="method-clips">
+                <a
+                  href="assets/media/sim-put-back-block-roc.mp4"
+                  aria-label="View Put Back Block with RoC"
+                >
+                  <video
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    tabindex="-1"
+                    aria-hidden="true"
+                    poster="assets/media/sim-put-back-block-roc.webp"
+                    src="assets/media/sim-put-back-block-roc.mp4"
+                  ></video>
+                  <span>RoC</span>
+                </a>
+                <a
+                  href="assets/media/sim-put-back-block-gpt-as-policy.mp4"
+                  aria-label="View Put Back Block with GPT-as-Policy"
+                >
+                  <video
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    tabindex="-1"
+                    aria-hidden="true"
+                    poster="assets/media/sim-put-back-block-gpt-as-policy.webp"
+                    src="assets/media/sim-put-back-block-gpt-as-policy.mp4"
+                  ></video>
+                  <span>GPT-as-Policy</span>
+                </a>
+                <a
+                  href="assets/media/sim-put-back-block-direct-control.mp4"
+                  aria-label="View Put Back Block with Direct Control"
+                >
+                  <video
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    tabindex="-1"
+                    aria-hidden="true"
+                    poster="assets/media/sim-put-back-block-direct-control.webp"
+                    src="assets/media/sim-put-back-block-direct-control.mp4"
+                  ></video>
+                  <span>Direct Control</span>
+                </a>
+              </div>
+            </figure>
+            <figure class="task-comparison">
+              <figcaption>Battery Try</figcaption>
+              <div class="method-clips">
+                <a
+                  href="assets/media/sim-battery-try-roc.mp4"
+                  aria-label="View Battery Try with RoC"
+                >
+                  <video
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    tabindex="-1"
+                    aria-hidden="true"
+                    poster="assets/media/sim-battery-try-roc.webp"
+                    src="assets/media/sim-battery-try-roc.mp4"
+                  ></video>
+                  <span>RoC</span>
+                </a>
+                <a
+                  href="assets/media/sim-battery-try-gpt-as-policy.mp4"
+                  aria-label="View Battery Try with GPT-as-Policy"
+                >
+                  <video
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    tabindex="-1"
+                    aria-hidden="true"
+                    poster="assets/media/sim-battery-try-gpt-as-policy.webp"
+                    src="assets/media/sim-battery-try-gpt-as-policy.mp4"
+                  ></video>
+                  <span>GPT-as-Policy</span>
+                </a>
+                <a
+                  href="assets/media/sim-battery-try-direct-control.mp4"
+                  aria-label="View Battery Try with Direct Control"
+                >
+                  <video
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    tabindex="-1"
+                    aria-hidden="true"
+                    poster="assets/media/sim-battery-try-direct-control.webp"
+                    src="assets/media/sim-battery-try-direct-control.mp4"
+                  ></video>
+                  <span>Direct Control</span>
+                </a>
+              </div>
+            </figure>
+            <figure class="task-comparison">
+              <figcaption>Swap T</figcaption>
+              <div class="method-clips">
+                <a
+                  href="assets/media/sim-swap-t-roc.mp4"
+                  aria-label="View Swap T with RoC"
+                >
+                  <video
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    tabindex="-1"
+                    aria-hidden="true"
+                    poster="assets/media/sim-swap-t-roc.webp"
+                    src="assets/media/sim-swap-t-roc.mp4"
+                  ></video>
+                  <span>RoC</span>
+                </a>
+                <a
+                  href="assets/media/sim-swap-t-gpt-as-policy.mp4"
+                  aria-label="View Swap T with GPT-as-Policy"
+                >
+                  <video
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    tabindex="-1"
+                    aria-hidden="true"
+                    poster="assets/media/sim-swap-t-gpt-as-policy.webp"
+                    src="assets/media/sim-swap-t-gpt-as-policy.mp4"
+                  ></video>
+                  <span>GPT-as-Policy</span>
+                </a>
+                <a
+                  href="assets/media/sim-swap-t-direct-control.mp4"
+                  aria-label="View Swap T with Direct Control"
+                >
+                  <video
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    tabindex="-1"
+                    aria-hidden="true"
+                    poster="assets/media/sim-swap-t-direct-control.webp"
+                    src="assets/media/sim-swap-t-direct-control.mp4"
+                  ></video>
+                  <span>Direct Control</span>
+                </a>
+              </div>
+            </figure>
           </div>
           <p class="protocol">
             The reported configurations use GPT-6.1 Sol (xhigh) for RoC and
@@ -339,6 +470,7 @@
               <h3>Execution repair</h3>
               <video
                 controls
+                loop
                 muted
                 playsinline
                 preload="none"
@@ -361,6 +493,7 @@
               <h3>Plan revision</h3>
               <video
                 controls
+                loop
                 muted
                 playsinline
                 preload="none"
@@ -380,6 +513,58 @@
               </figcaption>
             </figure>
           </div>
+          <details class="comparison ablation">
+            <summary>Ablation of event triggers</summary>
+            <p>
+              Each pair shows execution with and without the indicated trigger.
+              <a
+                class="source"
+                href="assets/papers/roc-paper-and-supplement.pdf#page=10"
+                >Supplement, Table 1</a
+              >
+            </p>
+            <div class="ablation-clips">
+              <figure>
+                <figcaption>Subtask transition</figcaption>
+                <video
+                  controls
+                  loop
+                  muted
+                  playsinline
+                  preload="none"
+                  poster="assets/media/sim-ablation-transition.webp"
+                  src="assets/media/sim-ablation-transition.mp4"
+                  aria-label="Subtask transition trigger ablation"
+                ></video>
+              </figure>
+              <figure>
+                <figcaption>Progress anomaly</figcaption>
+                <video
+                  controls
+                  loop
+                  muted
+                  playsinline
+                  preload="none"
+                  poster="assets/media/sim-ablation-progress.webp"
+                  src="assets/media/sim-ablation-progress.mp4"
+                  aria-label="Progress anomaly trigger ablation"
+                ></video>
+              </figure>
+              <figure>
+                <figcaption>Critical contact</figcaption>
+                <video
+                  controls
+                  loop
+                  muted
+                  playsinline
+                  preload="none"
+                  poster="assets/media/sim-ablation-contact.webp"
+                  src="assets/media/sim-ablation-contact.mp4"
+                  aria-label="Critical contact trigger ablation"
+                ></video>
+              </figure>
+            </div>
+          </details>
         </div>
       </section>
       <section id="real" class="gallery">

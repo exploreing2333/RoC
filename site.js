@@ -9,10 +9,6 @@ const descriptions = {
     "After the first grasp fails, the agent realigns the gripper with the red block and the arm places it in the bottom drawer.",
   "real-revision":
     "The agent verifies that all drawers are closed and revises the next subtask to waiting for a new block.",
-  "sim-comparison":
-    "The video compares Direct Control, GPT-as-Policy, and RoC on Blocks Ranking Try, Put Back Block, Battery Try, and Swap T.",
-  "sim-events":
-    "See how removing subtask transition, progress anomaly, and critical contact triggers affects execution.",
 };
 for (const gallery of document.querySelectorAll("[data-gallery]")) {
   const video = gallery.querySelector("video");
@@ -42,13 +38,91 @@ for (const gallery of document.querySelectorAll("[data-gallery]")) {
   }
 }
 
-document.addEventListener(
-  "play",
-  (event) => {
-    if (!(event.target instanceof HTMLVideoElement)) return;
-    for (const other of document.querySelectorAll("video")) {
-      if (other !== event.target && !other.paused) other.pause();
+const wall = document.getElementById("rollout-wall");
+const clips = [...wall.querySelectorAll("video")];
+const toggle = document.querySelector(".wall-toggle");
+const motion = matchMedia("(prefers-reduced-motion: reduce)");
+let playbackEnabled = !motion.matches;
+let wallVisible = false;
+let playbackRequest = 0;
+
+function updateWallPlayback() {
+  const request = ++playbackRequest;
+  toggle.textContent = playbackEnabled ? "Pause all clips" : "Play all clips";
+  if (!wallVisible || !playbackEnabled || document.hidden) {
+    for (const clip of clips) clip.pause();
+    return;
+  }
+
+  // Start the muted players in the same turn, including on a mobile tap.
+  Promise.allSettled(clips.map((clip) => clip.play())).then((results) => {
+    if (
+      request === playbackRequest &&
+      results.every((r) => r.status === "rejected")
+    ) {
+      playbackEnabled = false;
+      updateWallPlayback();
     }
-  },
-  true,
-);
+  });
+}
+
+toggle.hidden = false;
+toggle.addEventListener("click", () => {
+  playbackEnabled = !playbackEnabled;
+  updateWallPlayback();
+});
+motion.addEventListener("change", () => {
+  playbackEnabled = !motion.matches;
+  updateWallPlayback();
+});
+document.addEventListener("visibilitychange", updateWallPlayback);
+const observer = new IntersectionObserver(([entry]) => {
+  wallVisible = entry.isIntersecting;
+  updateWallPlayback();
+});
+observer.observe(wall);
+
+// All twelve files have the same loop length. Correct drift after buffering.
+const leader = clips[0];
+leader.addEventListener("timeupdate", () => {
+  if (leader.paused || leader.seeking || !Number.isFinite(leader.duration))
+    return;
+  for (const clip of clips.slice(1)) {
+    if (
+      clip.readyState < HTMLMediaElement.HAVE_CURRENT_DATA ||
+      clip.paused ||
+      clip.seeking
+    )
+      continue;
+    const offset = Math.abs(clip.currentTime - leader.currentTime);
+    if (Math.min(offset, leader.duration - offset) > 0.24)
+      clip.currentTime = leader.currentTime;
+  }
+});
+
+// The case studies and ablations have individual controls and different durations.
+for (const examples of document.querySelectorAll(
+  ".case-studies, .ablation-clips",
+)) {
+  const videos = examples.querySelectorAll("video");
+  const disclosure = examples.closest("details");
+  let inView = false;
+  const updateExamples = () => {
+    const visible =
+      inView && !document.hidden && (!disclosure || disclosure.open);
+    for (const video of videos) {
+      if (!visible || motion.matches) video.pause();
+      else
+        video.play().catch(() => {
+          /* Native controls also allow manual playback. */
+        });
+    }
+  };
+  new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    updateExamples();
+  }).observe(examples);
+  disclosure?.addEventListener("toggle", updateExamples);
+  document.addEventListener("visibilitychange", updateExamples);
+  motion.addEventListener("change", updateExamples);
+}
