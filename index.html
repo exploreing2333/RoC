@@ -13,8 +13,8 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a2528'/%3E%3Cpath d='M12 46L27 18h8L20 46zm16 0l15-28h8L36 46z' fill='%23c9ed85'/%3E%3C/svg%3E"
     />
-    <link rel="stylesheet" href="style.css?v=5" />
-    <script src="site.js?v=5" defer></script>
+    <link rel="stylesheet" href="style.css?v=6" />
+    <script src="site.js?v=6" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -55,9 +55,7 @@
               or both.
             </p>
             <div class="actions">
-              <a id="watch-method" class="btn bright" href="#method"
-                ><span class="play" aria-hidden="true"></span>Watch method
-                video</a
+              <a class="btn bright" href="#method">View the framework</a
               ><a
                 class="btn outline"
                 href="assets/papers/roc-paper-and-supplement.pdf"
@@ -108,52 +106,33 @@
       <section id="method" class="wrap section">
         <p class="eyebrow">Method overview</p>
         <h2>Online task-state monitor</h2>
-        <div class="method-films">
-          <figure class="overview-film">
-            <video
-              id="method-video"
-              controls
-              muted
-              playsinline
-              preload="none"
-              src="assets/media/monitor-design.mp4"
-              poster="assets/media/monitor-design.webp"
-              aria-label="Animated walkthrough of the monitor's visual history, interaction memory, and predictions"
-            ></video>
-            <figcaption>
-              <b>Monitor inputs and predictions</b
-              ><span
-                >Visual history and ordered interaction memory.
-                <a
-                  class="source"
-                  href="assets/papers/roc-paper-and-supplement.pdf#page=5"
-                  >Figure 3</a
-                ></span
+        <figure class="framework">
+          <picture>
+            <source
+              media="(prefers-reduced-motion: reduce)"
+              srcset="assets/figures/roc-control-loop-still.webp"
+            />
+            <img
+              src="assets/figures/roc-control-loop.gif"
+              width="1600"
+              height="900"
+              loading="lazy"
+              alt="RoC control loop and timeline. The task-state monitor estimates subtask progress and proposes transitions. Events call the reasoning agent for review while the policy executes between calls."
+            />
+          </picture>
+          <figcaption>
+            <b>RoC control loop and reasoning on call</b>
+            <span
+              ><a class="source" href="assets/figures/roc-control-loop.gif"
+                >Full-size GIF</a
               >
-            </figcaption>
-          </figure>
-          <figure class="overview-film">
-            <video
-              id="control-loop-video"
-              controls
-              muted
-              playsinline
-              preload="none"
-              src="assets/media/method-overview.mp4"
-              poster="assets/media/method-overview.webp"
-              aria-label="Animated overview of the RoC control loop"
-            ></video>
-            <figcaption>
-              <b>RoC control loop</b
-              ><span
-                >Animated walkthrough of
-                <a class="source" href="assets/figures/control-loop.webp"
-                  >Figure 2</a
-                >.</span
-              >
-            </figcaption>
-          </figure>
-        </div>
+              ·
+              <a class="source" href="assets/figures/control-loop.webp"
+                >Figure 2 from the paper</a
+              ></span
+            >
+          </figcaption>
+        </figure>
         <dl class="method-notes">
           <div>
             <dt>Visual history and interaction memory</dt>
@@ -162,6 +141,11 @@
               the active subtask more densely. The monitor conditions on this
               visual history and the ordered subtask list from verified
               interaction records.
+              <a
+                class="source"
+                href="assets/papers/roc-paper-and-supplement.pdf#page=5"
+                >Figure 3</a
+              >
             </dd>
           </div>
           <div>
@@ -183,52 +167,30 @@
             </dd>
           </div>
         </dl>
-        <div class="case-studies">
-          <figure>
-            <h3>Execution repair</h3>
-            <video
-              controls
-              muted
-              playsinline
-              preload="none"
-              poster="assets/media/sim-repair.webp"
-              src="assets/media/sim-repair.mp4"
-              aria-label="Execution repair with and without local refinement in Swap Blocks"
-            ></video>
+        <details class="comparison">
+          <summary>From frequent reasoning to reasoning on call</summary>
+          <figure class="framework">
+            <picture>
+              <source
+                media="(prefers-reduced-motion: reduce)"
+                srcset="assets/figures/reasoning-schedules-still.webp"
+              />
+              <img
+                src="assets/figures/reasoning-schedules.gif"
+                width="1600"
+                height="900"
+                loading="lazy"
+                alt="Four timelines compare when the agent is called in RoC, GPT-as-Policy, Direct Control, and Policy Only."
+              />
+            </picture>
             <figcaption>
-              In Swap Blocks, the agent refines a misaligned grasp, transfers
-              the block from the middle tray to the left tray, and returns
-              control to the policy.
-              <a
-                class="source"
-                href="assets/papers/roc-paper-and-supplement.pdf#page=12"
-                >Supplement, Figure 1</a
+              <b>Agent calls across four control strategies</b>
+              <a class="source" href="assets/figures/reasoning-schedules.gif"
+                >Full-size GIF</a
               >
             </figcaption>
           </figure>
-          <figure>
-            <h3>Plan revision</h3>
-            <video
-              controls
-              muted
-              playsinline
-              preload="none"
-              poster="assets/media/sim-revision.webp"
-              src="assets/media/sim-revision.mp4"
-              aria-label="Plan revision in Swap Blocks"
-            ></video>
-            <figcaption>
-              The monitor proposes a transfer from the right tray to the right
-              tray. The agent revises the successor to a middle-to-left
-              transfer, which the policy then executes.
-              <a
-                class="source"
-                href="assets/papers/roc-paper-and-supplement.pdf#page=12"
-                >Supplement, Figure 2</a
-              >
-            </figcaption>
-          </figure>
-        </div>
+        </details>
       </section>
       <section id="sim" class="gallery dark">
         <div class="wrap section">
@@ -287,6 +249,52 @@
               >Supplement §1.2</a
             >
           </p>
+          <div class="case-studies">
+            <figure>
+              <h3>Execution repair</h3>
+              <video
+                controls
+                muted
+                playsinline
+                preload="none"
+                poster="assets/media/sim-repair.webp"
+                src="assets/media/sim-repair.mp4"
+                aria-label="Execution repair with and without local refinement in Swap Blocks"
+              ></video>
+              <figcaption>
+                In Swap Blocks, the agent refines a misaligned grasp, transfers
+                the block from the middle tray to the left tray, and returns
+                control to the policy.
+                <a
+                  class="source"
+                  href="assets/papers/roc-paper-and-supplement.pdf#page=12"
+                  >Supplement, Figure 1</a
+                >
+              </figcaption>
+            </figure>
+            <figure>
+              <h3>Plan revision</h3>
+              <video
+                controls
+                muted
+                playsinline
+                preload="none"
+                poster="assets/media/sim-revision.webp"
+                src="assets/media/sim-revision.mp4"
+                aria-label="Plan revision in Swap Blocks"
+              ></video>
+              <figcaption>
+                The monitor proposes a transfer from the right tray to the right
+                tray. The agent revises the successor to a middle-to-left
+                transfer, which the policy then executes.
+                <a
+                  class="source"
+                  href="assets/papers/roc-paper-and-supplement.pdf#page=12"
+                  >Supplement, Figure 2</a
+                >
+              </figcaption>
+            </figure>
+          </div>
         </div>
       </section>
       <section id="real" class="gallery pale">
@@ -406,8 +414,8 @@
             >
           </div>
           <p class="credit">
-            The method animations are adapted from Figures 2 and 3 by Zilang Cen
-            et al.
+            The framework animations are excerpts from the authors’ original
+            presentation. Figure 2 is from the paper by Zilang Cen et al.
             <a href="https://creativecommons.org/licenses/by-sa/4.0/"
               >CC BY-SA 4.0</a
             >. Experiment footage is from the authors’ demonstration video and

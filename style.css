@@ -197,10 +197,6 @@ h1 em {
 .line:hover {
   background: #e5ece2;
 }
-.play {
-  border-block: 5px solid transparent;
-  border-left: 8px solid currentColor;
-}
 .hero-figure {
   margin: 0;
   position: relative;
@@ -560,29 +556,46 @@ footer span {
 .hero-figure figcaption span {
   font-size: 0.86rem;
 }
-.method-films {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(20px, 3.6vw, 55px);
-  margin: 28px 0 36px;
-  align-items: start;
+.framework {
+  margin: 24px 0 30px;
 }
-.overview-film,
+.framework picture,
+.framework img {
+  display: block;
+  width: 100%;
+}
+.framework img {
+  height: auto;
+  border-radius: 4px;
+  background: #101820;
+}
+.framework figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.framework figcaption span,
+.framework figcaption > a {
+  color: var(--dim);
+}
+.comparison {
+  border-block: 1px solid var(--border);
+}
+.comparison summary {
+  cursor: pointer;
+  padding: 14px 0;
+  font-weight: 650;
+  color: var(--green);
+}
+.comparison .framework {
+  margin: 0 0 18px;
+}
 .case-studies figure {
   margin: 0;
   min-width: 0;
-}
-.overview-film figcaption {
-  display: flex;
-  align-items: baseline;
-  gap: 8px 18px;
-  flex-wrap: wrap;
-  margin-top: 8px;
-}
-.overview-film figcaption span,
-.case-studies figcaption {
-  font-size: 0.92rem;
-  color: var(--dim);
 }
 .method-notes {
   margin: 0;
@@ -604,6 +617,7 @@ footer span {
   line-height: 1.55;
 }
 .case-studies {
+  margin-top: clamp(32px, 4vw, 56px);
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: clamp(18px, 3vw, 38px);
@@ -614,19 +628,17 @@ footer span {
   margin: 0 0 9px;
 }
 .case-studies figcaption {
+  color: #c6d4cb;
+  font-size: 0.92rem;
   margin-top: 10px;
   line-height: 1.55;
 }
 @media (max-width: 780px) {
-  .hero-grid,
-  .method-films {
+  .hero-grid {
     grid-template-columns: minmax(0, 1fr);
   }
   .hero-frame {
     max-height: none;
-  }
-  .method-films {
-    margin-bottom: 27px;
   }
 }
 @media (max-width: 540px) {
@@ -661,8 +673,5 @@ footer span {
   .method-notes {
     grid-template-columns: minmax(0, 1fr);
     margin-bottom: 28px;
-  }
-  .method-films {
-    gap: 20px;
   }
 }

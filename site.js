@@ -62,12 +62,3 @@ if (
     /* The poster and native play button remain visible. */
   });
 }
-
-document.getElementById("watch-method").addEventListener("click", () => {
-  document
-    .getElementById("method-video")
-    .play()
-    .catch(() => {
-      // The native play control also works after navigating to the section.
-    });
-});
