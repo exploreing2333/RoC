@@ -238,7 +238,6 @@ h1 em {
 .hero-frame {
   display: block;
   overflow: hidden;
-  border-radius: var(--control-radius);
 }
 .hero-frame img {
   display: block;
@@ -662,8 +661,8 @@ footer span {
 }
 .rollout-wall {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: clamp(30px, 4vw, 52px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px clamp(22px, 3vw, 40px);
 }
 .task-comparison {
   margin: 0;
@@ -671,8 +670,8 @@ footer span {
   padding: 0;
 }
 .task-comparison figcaption {
-  margin: 0 0 14px;
-  font-size: clamp(1.3rem, 2vw, 1.7rem);
+  margin: 0 0 12px;
+  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
   font-weight: 650;
   line-height: 1.35;
   letter-spacing: -0.025em;
@@ -683,7 +682,7 @@ footer span {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .method-clips {
-  gap: clamp(10px, 1.5vw, 22px);
+  gap: clamp(8px, 1vw, 12px);
 }
 .method-clips a {
   min-width: 0;
@@ -699,8 +698,8 @@ footer span {
 }
 .method-clips span {
   display: block;
-  margin-top: 10px;
-  font-size: 1rem;
+  margin-top: 8px;
+  font-size: 0.875rem;
   line-height: 1.35;
 }
 .method-clips a:first-child {
@@ -733,15 +732,6 @@ footer span {
   .rollout-wall,
   .ablation-clips {
     grid-template-columns: minmax(0, 1fr);
-  }
-}
-@media (max-width: 600px) {
-  .method-clips {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 18px;
-  }
-  .method-clips a:first-child {
-    grid-column: 1 / -1;
   }
 }
 .case-studies figure {
