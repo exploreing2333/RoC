@@ -1,0 +1,7 @@
+{
+  "profile": "event_trigger",
+  "canonical_project": "event_trigger",
+  "runtime_entry": "event_trigger.launcher.cli:main",
+  "actor_presentation": "actor_view_v2",
+  "source_selection": "bundled source frozen before each launch"
+}

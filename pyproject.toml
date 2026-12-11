@@ -1,0 +1,8 @@
+[tool.pytest.ini_options]
+testpaths = ["event_trigger/tests", "monitor/tests", "policy/tests", "tests"]
+
+[tool.ruff]
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["F821", "F822", "F823"]

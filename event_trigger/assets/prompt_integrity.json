@@ -1,0 +1,111 @@
+{
+  "schema": "hybrid-policy.prompt-integrity.v2",
+  "skill_root": "skills/hybrid-policy",
+  "resource_count": 26,
+  "files": [
+    {
+      "path": "SKILL.md",
+      "sha256": "d76f707f7964511cf832a50fda874f9a4bb4ba8850c5cf83520533a32571cfed"
+    },
+    {
+      "path": "context/eef_control.md",
+      "sha256": "54a864bc39b1092185a9dd2f6f2f3bee667e739c316b02127dde6bc1971cf350"
+    },
+    {
+      "path": "context/grasp_geometry.py",
+      "sha256": "1b617281e6ddd8206019f55dc270c6cff1e0ab3624c2004d8ff96f0a7485e02f"
+    },
+    {
+      "path": "context/read_evidence.py",
+      "sha256": "d2c915a513de720bbeb3d07922cef172dc1719c384d2e899c1ef8c88a7d8eab6"
+    },
+    {
+      "path": "context/robot_tool_reference.json",
+      "sha256": "f87564e713ef4deba8d2b17fa08c77914582f0d3307ad83be3627bbeaddc68ee"
+    },
+    {
+      "path": "context/skills/robot-direct-control/SKILL.md",
+      "sha256": "4a850f6425affe7b6c22cf4895bfa3ce6645f9a298e6d5fdc6addffc2d4268e2"
+    },
+    {
+      "path": "context/skills/robot-direct-control/references/control/SKILL.md",
+      "sha256": "0b73633042f85b74827b01a86ee292afc00632d78d799817b2d0b57e62adbee2"
+    },
+    {
+      "path": "context/skills/robot-direct-control/references/control/context/eef_control.md",
+      "sha256": "54a864bc39b1092185a9dd2f6f2f3bee667e739c316b02127dde6bc1971cf350"
+    },
+    {
+      "path": "context/skills/robot-direct-control/references/control/context/teacher_context.md",
+      "sha256": "e29224b6e88841004f164bd3720587f9af0da721bde460ae697aca5e850ba830"
+    },
+    {
+      "path": "context/skills/robot-direct-control/references/control/context/tool_anatomy.png",
+      "sha256": "a773e8c3c3bd0fe7c327d171fbbefe90336e0f9a294ac3da111ac853fbd4edcc"
+    },
+    {
+      "path": "context/skills/robot-event-review/SKILL.md",
+      "sha256": "37b05f1c49bf79b18a9bde29476905484d81a30f446088eab84fefa731d4ca15"
+    },
+    {
+      "path": "context/skills/robot-event-review/initial-goal.md",
+      "sha256": "9d25d9a4c5f87fb37aa7ae76332ea714647c21a432f7cb1433d4b467a647c0a2"
+    },
+    {
+      "path": "context/skills/robot-grasp-mix/SKILL.md",
+      "sha256": "75cb9a5819eaf42f0efc88eec3d6c51623193ed42bc64da4ca6afe18cecd25c4"
+    },
+    {
+      "path": "context/skills/robot-grasp-mix/gate.md",
+      "sha256": "f570a6fac3805aa7c0a4cc8b4818e6e4e13727ef1a4692e36793853b18e59f60"
+    },
+    {
+      "path": "context/skills/robot-hybrid-router/SKILL.md",
+      "sha256": "3057acf45eedc64f0429a99cb2a5847194dd9771a95f79eb2f1afea37120c586"
+    },
+    {
+      "path": "context/skills/robot-hybrid-router/references/input-contract.md",
+      "sha256": "9a5c78beb3ad3cd6b5df77fc11baefcea0724c95c013d1d5576a5d821ec226c2"
+    },
+    {
+      "path": "context/skills/robot-hybrid-router/references/input-fields.md",
+      "sha256": "637642994bba0a08687db6c7c21b0a24852d0e2d388829aa16f00ab6490fe3a6"
+    },
+    {
+      "path": "context/skills/robot-hybrid-router/references/loading-fields.md",
+      "sha256": "bb79023fc030177b7d4d2a49faa32762a53fb9736cba6d479dd78b5be9e28af7"
+    },
+    {
+      "path": "context/skills/robot-hybrid-router/references/loading-interface.md",
+      "sha256": "a965715d0b05d4c78101fa5d57fec246f4f0125cef7f55e13e70444436515ca1"
+    },
+    {
+      "path": "context/skills/robot-hybrid-router/scripts/pack_observation.py",
+      "sha256": "469a0fd6d55361ea25ec8890f2bdd562b673bdd629ed033776f2d6753e5475fc"
+    },
+    {
+      "path": "context/skills/robot-subtask-handoff/SKILL.md",
+      "sha256": "ba6fd8f9b170c6377add7fd1eae21f3904ede8e85ac11973308918f22169554e"
+    },
+    {
+      "path": "context/skills/robot-subtask-handoff/handoff-fields.md",
+      "sha256": "b3fbcb6c777961ac012f6597e72c494688feced63313f8583dee4802b790db98"
+    },
+    {
+      "path": "context/teacher_context.md",
+      "sha256": "e29224b6e88841004f164bd3720587f9af0da721bde460ae697aca5e850ba830"
+    },
+    {
+      "path": "context/tool_anatomy.png",
+      "sha256": "a773e8c3c3bd0fe7c327d171fbbefe90336e0f9a294ac3da111ac853fbd4edcc"
+    },
+    {
+      "path": "robot_tool_anatomy.json",
+      "sha256": "926f1b4402916672f8336e0c0fd38a6298c1b84f9ae22cb8c4e67e40a293a6c0"
+    },
+    {
+      "path": "robot_tool_anatomy.png",
+      "sha256": "a773e8c3c3bd0fe7c327d171fbbefe90336e0f9a294ac3da111ac853fbd4edcc"
+    }
+  ]
+}

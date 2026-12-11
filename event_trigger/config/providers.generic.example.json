@@ -1,0 +1,26 @@
+{
+  "python_paths": [
+    "/external/providers"
+  ],
+  "system0": {
+    "factory": "my_provider:create_system0",
+    "options": {
+      "progress_stride": 1
+    }
+  },
+  "system05": {
+    "factory": "event_trigger.bindings:attached_system05",
+    "options": {},
+    "language_generation": "etg_first"
+  },
+  "environment": {
+    "factory": "my_provider:create_environment",
+    "root": "/external/environment",
+    "options": {}
+  },
+  "agent": {
+    "model": "gpt-6.1-sol",
+    "effort": "xhigh",
+    "max_total_tokens": 79000000
+  }
+}

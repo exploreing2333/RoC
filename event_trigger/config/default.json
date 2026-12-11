@@ -1,0 +1,10 @@
+{
+  "controller": "local",
+  "task": "TASK",
+  "seed": 100000,
+  "episode_index": 0,
+  "deployment_config": "config/providers.example.json",
+  "max_parallel_hosts": 2,
+  "cohort": null,
+  "decision_mode": "single"
+}

@@ -1,0 +1,34 @@
+{
+  "python_paths": [
+    "/external/providers"
+  ],
+  "system0": {
+    "factory": "event_trigger.adapters.policy:create_system0",
+    "asset_root": "/external/models",
+    "options": {
+      "run_dir": "/external/policy/run",
+      "checkpoint_path": "/external/policy/policy.pt",
+      "progress_run_config": "/external/monitor/monitor.yaml",
+      "device": "cuda:0",
+      "progress_device": "cuda:1",
+      "monitor_etg_decode_gate": true,
+      "progress_stride": 1,
+      "monitor_checkpoint": "/external/monitor/checkpoint"
+    }
+  },
+  "system05": {
+    "factory": "event_trigger.bindings:attached_system05",
+    "options": {},
+    "language_generation": "etg_first"
+  },
+  "environment": {
+    "factory": "my_environment:create_environment",
+    "root": "/external/environment",
+    "options": {}
+  },
+  "agent": {
+    "model": "gpt-6.1-sol",
+    "effort": "xhigh",
+    "max_total_tokens": 79000000
+  }
+}

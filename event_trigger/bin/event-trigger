@@ -1,0 +1,24 @@
+#!/usr/bin/env python3
+"""Run from a relocated source tree or an installed wheel."""
+
+import os
+from pathlib import Path
+import shutil
+import sys
+
+configured = os.environ.get("EVENT_TRIGGER_PYTHON")
+if configured:
+    executable = shutil.which(configured) or os.path.abspath(configured)
+    if os.path.abspath(executable) != os.path.abspath(sys.executable):
+        os.execv(executable, [executable, str(Path(__file__).resolve()), *sys.argv[1:]])
+if sys.version_info < (3, 10):
+    raise SystemExit(
+        "Python 3.10+ is required; activate the configured runtime environment"
+    )
+
+source = Path(__file__).resolve().parents[1] / "src"
+if source.is_dir():
+    sys.path.insert(0, str(source))
+from event_trigger.launcher.cli import main
+
+main()

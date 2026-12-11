@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "roc-monitor"
+version = "1.0.0"
+requires-python = ">=3.10"
+description = "RoC monitor model and explicit external checkpoint interface"
+readme = "README.md"
+dependencies = ["numpy", "Pillow", "PyYAML", "torch>=2.8,<2.9", "torchvision>=0.23,<0.24", "transformers==4.57.6", "accelerate>=1.0", "safetensors", "qwen-vl-utils", "pydantic>=2", "loguru", "einops", "imageio", "imageio-ffmpeg", "av"]
+
+[project.scripts]
+monitor-train = "monitor.train:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.data-files]
+"share/roc-monitor/configs" = ["configs/train.yaml"]
+
+"share/roc-monitor" = ["NOTICE.md"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+flash = ["flash-attn>=2.7"]

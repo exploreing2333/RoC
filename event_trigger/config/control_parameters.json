@@ -1,0 +1,29 @@
+{
+  "action_horizon": 32,
+  "replan_steps": 32,
+  "num_inference_steps": 10,
+  "inference_seed": 42,
+  "progress_stride": 1,
+  "monitor_etg_decode_gate": true,
+  "language_generation": "etg_first",
+  "approved_prefix_limit": 32,
+  "local_correction_limit": 5,
+  "direct_eef_limit": 5,
+  "initial_joint_tolerance_rad": 0.003,
+  "position_correction_limit_m": 0.05,
+  "rotation_correction_limit_rad": 0.35,
+  "record_physics_video": false,
+  "agent": {
+    "model": "gpt-6.1-sol",
+    "effort": "xhigh",
+    "max_total_tokens": 79000000
+  },
+  "supported_num_inference_steps": [
+    10,
+    50
+  ],
+  "supported_progress_stride": [
+    1,
+    2
+  ]
+}

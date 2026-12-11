@@ -1,0 +1,149 @@
+{
+  "schema": "robot_tool_reference.v1",
+  "frame": "native_eef/local link6",
+  "reference_joint_m": 0.045,
+  "native_eef_to_nominal_center_m": [
+    0.12,
+    0,
+    0
+  ],
+  "tool_forward_axis": "+x",
+  "closing_axis": "+/-y",
+  "bodies": [
+    {
+      "link": "fl_link7",
+      "reference_joint_m": 0.045,
+      "opening_axis_native": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "enclosing_bounds_native_m": [
+        [
+          0.06957000033527613,
+          0.044998582988262176,
+          -0.030499973838558198
+        ],
+        [
+          0.15557000232458115,
+          0.08234858193922043,
+          0.030500026846895217
+        ]
+      ],
+      "distal_flat_inner_bounds_native_m": [
+        [
+          0.1405700017285347,
+          0.044998582988262176,
+          -0.010464258996179103
+        ],
+        [
+          0.15557000232458115,
+          0.044998582988262176,
+          0.007863663564095498
+        ]
+      ]
+    },
+    {
+      "link": "fl_link8",
+      "reference_joint_m": 0.045,
+      "opening_axis_native": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "enclosing_bounds_native_m": [
+        [
+          0.06957000033527613,
+          -0.08235158193922043,
+          -0.030500021975913047
+        ],
+        [
+          0.15557000232458115,
+          -0.04500158298826218,
+          0.030499978709540368
+        ]
+      ],
+      "distal_flat_inner_bounds_native_m": [
+        [
+          0.1405700017285347,
+          -0.04500158298826218,
+          -0.010464308064856528
+        ],
+        [
+          0.15557000232458115,
+          -0.04500158298826218,
+          0.007863613564095498
+        ]
+      ]
+    },
+    {
+      "link": "fr_link7",
+      "reference_joint_m": 0.045,
+      "opening_axis_native": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "enclosing_bounds_native_m": [
+        [
+          0.06957000033527613,
+          0.044998582988262176,
+          -0.030499973838558198
+        ],
+        [
+          0.15557000232458115,
+          0.08234858193922043,
+          0.030500026846895217
+        ]
+      ],
+      "distal_flat_inner_bounds_native_m": [
+        [
+          0.1405700017285347,
+          0.044998582988262176,
+          -0.010464258996179103
+        ],
+        [
+          0.15557000232458115,
+          0.044998582988262176,
+          0.007863663564095498
+        ]
+      ]
+    },
+    {
+      "link": "fr_link8",
+      "reference_joint_m": 0.045,
+      "opening_axis_native": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "enclosing_bounds_native_m": [
+        [
+          0.06957000033527613,
+          -0.08235158193922043,
+          -0.030500021975913047
+        ],
+        [
+          0.15557000232458115,
+          -0.04500158298826218,
+          0.030499978709540368
+        ]
+      ],
+      "distal_flat_inner_bounds_native_m": [
+        [
+          0.1405700017285347,
+          -0.04500158298826218,
+          -0.010464308064856528
+        ],
+        [
+          0.15557000232458115,
+          -0.04500158298826218,
+          0.007863613564095498
+        ]
+      ]
+    }
+  ],
+  "interpretation": "Static own-robot reference at reference_joint_m. The distal flat patch is only one portion of an inner face, not the entire usable grasp region or a required grasp depth. Enclosing bounds are not contact pads. Current measured finger joints determine the current opening. Native EEF targets are not nominal-center targets. No target geometry or camera projection is supplied.",
+  "exact_anatomy_path": "robot_tool_anatomy.json",
+  "diagram_path": "context/tool_anatomy.png"
+}

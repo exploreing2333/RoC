@@ -1,0 +1,1892 @@
+{
+  "modules": [
+    {
+      "module": "event_trigger.__init__",
+      "file": "src/event_trigger/__init__.py",
+      "classes": [],
+      "functions": []
+    },
+    {
+      "module": "event_trigger.__main__",
+      "file": "src/event_trigger/__main__.py",
+      "classes": [],
+      "functions": []
+    },
+    {
+      "module": "event_trigger.adapters.__init__",
+      "file": "src/event_trigger/adapters/__init__.py",
+      "classes": [],
+      "functions": []
+    },
+    {
+      "module": "event_trigger.adapters.codex",
+      "file": "src/event_trigger/adapters/codex.py",
+      "classes": [
+        "DecisionTransport"
+      ],
+      "functions": [
+        "create_policy"
+      ]
+    },
+    {
+      "module": "event_trigger.adapters.policy",
+      "file": "src/event_trigger/adapters/policy.py",
+      "classes": [],
+      "functions": [
+        "create_system0"
+      ]
+    },
+    {
+      "module": "event_trigger.api",
+      "file": "src/event_trigger/api.py",
+      "classes": [],
+      "functions": [
+        "plan",
+        "infer",
+        "validate",
+        "actor_task"
+      ]
+    },
+    {
+      "module": "event_trigger.bindings",
+      "file": "src/event_trigger/bindings.py",
+      "classes": [
+        "ComponentInterface",
+        "System05Interface",
+        "System0Interface"
+      ],
+      "functions": [
+        "backend_name",
+        "factory",
+        "configure",
+        "python_paths",
+        "prepare_environment",
+        "configuration",
+        "attached_system05",
+        "create_system0",
+        "_create_system0",
+        "reset_system0",
+        "release_system0",
+        "create_environment"
+      ]
+    },
+    {
+      "module": "event_trigger.cli",
+      "file": "src/event_trigger/cli.py",
+      "classes": [],
+      "functions": [
+        "read_config",
+        "main"
+      ]
+    },
+    {
+      "module": "event_trigger.detail_rgb",
+      "file": "src/event_trigger/detail_rgb.py",
+      "classes": [
+        "DetailRGB"
+      ],
+      "functions": []
+    },
+    {
+      "module": "event_trigger.engine.__init__",
+      "file": "src/event_trigger/engine/__init__.py",
+      "classes": [],
+      "functions": []
+    },
+    {
+      "module": "event_trigger.engine.action_history",
+      "file": "src/event_trigger/engine/action_history.py",
+      "classes": [],
+      "functions": [
+        "original_response",
+        "original_record",
+        "original_history",
+        "original_packet",
+        "validate_original_eef_response"
+      ]
+    },
+    {
+      "module": "event_trigger.engine.actor_observation",
+      "file": "src/event_trigger/engine/actor_observation.py",
+      "classes": [],
+      "functions": [
+        "fields",
+        "compact_eef_feedback",
+        "compact_proposal",
+        "compact_segment",
+        "actor_observation"
+      ]
+    },
+    {
+      "module": "event_trigger.engine.approach_phase",
+      "file": "src/event_trigger/engine/approach_phase.py",
+      "classes": [
+        "ApproachDirectSession"
+      ],
+      "functions": []
+    },
+    {
+      "module": "event_trigger.engine.camera_input",
+      "file": "src/event_trigger/engine/camera_input.py",
+      "classes": [],
+      "functions": [
+        "observation"
+      ]
+    },
+    {
+      "module": "event_trigger.engine.camera_tools",
+      "file": "src/event_trigger/engine/camera_tools.py",
+      "classes": [
+        "CameraEpisodeTools"
+      ],
+      "functions": [
+        "main"
+      ]
+    },
+    {
+      "module": "event_trigger.engine.candidate_motion",
+      "file": "src/event_trigger/engine/candidate_motion.py",
+      "classes": [],
+      "functions": [
+        "own_motion",
+        "candidate_motion_table"
+      ]
+    },
+    {
+      "module": "event_trigger.engine.candidate_review",
+      "file": "src/event_trigger/engine/candidate_review.py",
+      "classes": [
+        "ActionReviewDirectSession"
+      ],
+      "functions": []
+    },
+    {
+      "module": "event_trigger.engine.causal_history",
+      "file": "src/event_trigger/engine/causal_history.py",
+      "classes": [
+        "ContactHistoryDirectSession"
+      ],
+      "functions": []
+    },
+    {
+      "module": "event_trigger.engine.closing_phase",
+      "file": "src/event_trigger/engine/closing_phase.py",
+      "classes": [
+        "_ArmPhase",
+        "ClosingPhaseState"
+      ],
+      "functions": [
+        "_opening",
+        "_meaningful",
+        "_advance",
+        "update_observed",
+        "scan",
+        "closing_phase_evidence"
+      ]
+    },
+    {
+      "module": "event_trigger.engine.combined_session",
+      "file": "src/event_trigger/engine/combined_session.py",
+      "classes": [
+        "CombinedSession"
+      ],
+      "functions": [
+        "write_json",
+        "_json_default",
+        "send",
+        "brief"
+      ]
+    },
+    {
+      "module": "event_trigger.engine.contact_events",
+      "file": "src/event_trigger/engine/contact_events.py",
+      "classes": [
+        "EventGatedContactSession"
+      ],
+      "functions": []
+    },
+    {
+      "module": "event_trigger.engine.direct_escalation",
+      "file": "src/event_trigger/engine/direct_escalation.py",
+      "classes": [],
+      "functions": [
+        "_goal",
+        "_description",
+        "_ends_recovery",
+        "_same_eef_target",
+        "evidence",
+        "filter_decisions",
+        "validate"
+      ]
+    },
+    {
+      "module": "event_trigger.engine.direct_executor",
+      "file": "src/event_trigger/engine/direct_executor.py",
+      "classes": [
+        "CorrectiveDirectSession"
+      ],
+      "functions": []
+    },
+    {
+      "module": "event_trigger.engine.direct_input",
+      "file": "src/event_trigger/engine/direct_input.py",
+      "classes": [],
+      "functions": [
+        "direct_packet",
+        "pose_specs",
+        "native_response"
+      ]
+    },
+    {
+      "module": "event_trigger.engine.direct_release",
+      "file": "src/event_trigger/engine/direct_release.py",
+      "classes": [],
+      "functions": [
+        "schema",
+        "validate"
+      ]
+    },
+    {
+      "module": "event_trigger.engine.direct_step_limit",
+      "file": "src/event_trigger/engine/direct_step_limit.py",
+      "classes": [],
+      "functions": [
+        "limit_packet",
+        "validate_steps",
+        "limited_session",
+        "prepare_context"
+      ]
+    },
+    {
+      "module": "event_trigger.engine.direct_waypoint",
+      "file": "src/event_trigger/engine/direct_waypoint.py",
+      "classes": [],
+      "functions": [
+        "target_feedback"
+      ]
+    },
+    {
+      "module": "event_trigger.engine.episode_tools",
+      "file": "src/event_trigger/engine/episode_tools.py",
+      "classes": [
+        "EpisodeTools"
+      ],
+      "functions": [
+        "cleanup_episode",
+        "tool_specs",
+        "finish_token_budget",
+        "main"
+      ]
+    },
+    {
+      "module": "event_trigger.engine.event_session",
+      "file": "src/event_trigger/engine/event_session.py",
+      "classes": [
+        "EventDrivenSession"
+      ],
+      "functions": [
+        "brief"
+      ]
+    },
+    {
+      "module": "event_trigger.engine.event_supervisor",
+      "file": "src/event_trigger/engine/event_supervisor.py",
+      "classes": [
+        "ThreeEventDirectSession"
+      ],
+      "functions": []
+    },
+    {
+      "module": "event_trigger.engine.first_command_input",
+      "file": "src/event_trigger/engine/first_command_input.py",
+      "classes": [],
+      "functions": [
+        "model_view",
+        "contact_view"
+      ]
+    },
+    {
+      "module": "event_trigger.engine.grasp_mix",
+      "file": "src/event_trigger/engine/grasp_mix.py",
+      "classes": [
+        "GraspMixSession"
+      ],
+      "functions": [
+        "main"
+      ]
+    },
+    {
+      "module": "event_trigger.engine.hybrid_session",
+      "file": "src/event_trigger/engine/hybrid_session.py",
+      "classes": [
+        "HybridDirectSession"
+      ],
+      "functions": [
+        "requires_action_prefix",
+        "system0_decisions"
+      ]
+    },
+    {
+      "module": "event_trigger.engine.interaction_geometry",
+      "file": "src/event_trigger/engine/interaction_geometry.py",
+      "classes": [],
+      "functions": [
+        "validate_directions",
+        "directions",
+        "direction",
+        "coordinate",
+        "lateral_distance",
+        "shifted",
+        "bind_directions"
+      ]
+    },
+    {
+      "module": "event_trigger.engine.policy_context",
+      "file": "src/event_trigger/engine/policy_context.py",
+      "classes": [],
+      "functions": [
+        "prepare"
+      ]
+    },
+    {
+      "module": "event_trigger.engine.prefix_events",
+      "file": "src/event_trigger/engine/prefix_events.py",
+      "classes": [],
+      "functions": [
+        "_binding",
+        "hold",
+        "deliver"
+      ]
+    },
+    {
+      "module": "event_trigger.engine.press_continuation",
+      "file": "src/event_trigger/engine/press_continuation.py",
+      "classes": [],
+      "functions": [
+        "offered",
+        "eligible",
+        "attach",
+        "_identity",
+        "active",
+        "run",
+        "finish_review",
+        "completion_event"
+      ]
+    },
+    {
+      "module": "event_trigger.engine.press_cycles",
+      "file": "src/event_trigger/engine/press_cycles.py",
+      "classes": [],
+      "functions": [
+        "review",
+        "inspection_arms",
+        "positions",
+        "retry_sources",
+        "validate",
+        "prefix_limit",
+        "withdrawal_prefix",
+        "observe",
+        "finish_segment",
+        "stroke"
+      ]
+    },
+    {
+      "module": "event_trigger.engine.press_evidence",
+      "file": "src/event_trigger/engine/press_evidence.py",
+      "classes": [],
+      "functions": [
+        "actual_samples",
+        "strokes",
+        "select_stroke",
+        "compact_stroke",
+        "stroke_from_summary"
+      ]
+    },
+    {
+      "module": "event_trigger.engine.press_intent",
+      "file": "src/event_trigger/engine/press_intent.py",
+      "classes": [],
+      "functions": [
+        "descent_cues",
+        "outcome_review_due",
+        "update_motion",
+        "receipt_candidates"
+      ]
+    },
+    {
+      "module": "event_trigger.engine.press_lowpoint",
+      "file": "src/event_trigger/engine/press_lowpoint.py",
+      "classes": [],
+      "functions": [
+        "schema",
+        "identity",
+        "_profile",
+        "window",
+        "_localized",
+        "candidates",
+        "event",
+        "visual_prefix_limit",
+        "attach",
+        "validate",
+        "_reviewed_cycles",
+        "bind",
+        "_confirm",
+        "loading_result",
+        "correction_finished",
+        "_retreated",
+        "confirmed",
+        "may_resume",
+        "rearm_successor_after_loading",
+        "resume",
+        "materialize_target",
+        "bind_loading_plan",
+        "endpoint_requirement"
+      ]
+    },
+    {
+      "module": "event_trigger.engine.press_policy_continuation",
+      "file": "src/event_trigger/engine/press_policy_continuation.py",
+      "classes": [],
+      "functions": [
+        "eligible",
+        "approved"
+      ]
+    },
+    {
+      "module": "event_trigger.engine.press_policy_trust",
+      "file": "src/event_trigger/engine/press_policy_trust.py",
+      "classes": [],
+      "functions": [
+        "is_trusted",
+        "eligible",
+        "validate",
+        "authorizes_acceptance",
+        "authorizes_commit"
+      ]
+    },
+    {
+      "module": "event_trigger.engine.press_recovery",
+      "file": "src/event_trigger/engine/press_recovery.py",
+      "classes": [],
+      "functions": [
+        "eligible",
+        "schema",
+        "targets",
+        "before_target"
+      ]
+    },
+    {
+      "module": "event_trigger.engine.press_reference",
+      "file": "src/event_trigger/engine/press_reference.py",
+      "classes": [],
+      "functions": [
+        "latest_reference",
+        "loading_context",
+        "reference_motion",
+        "attach"
+      ]
+    },
+    {
+      "module": "event_trigger.engine.press_routine",
+      "file": "src/event_trigger/engine/press_routine.py",
+      "classes": [],
+      "functions": [
+        "enabled",
+        "available",
+        "suppress_nominal_review",
+        "bind_manual",
+        "record_ack",
+        "reconcile_arms",
+        "deliver_repeat_decline",
+        "attach",
+        "defer_same_label"
+      ]
+    },
+    {
+      "module": "event_trigger.engine.press_stroke",
+      "file": "src/event_trigger/engine/press_stroke.py",
+      "classes": [],
+      "functions": [
+        "active_stroke",
+        "due"
+      ]
+    },
+    {
+      "module": "event_trigger.engine.press_transaction",
+      "file": "src/event_trigger/engine/press_transaction.py",
+      "classes": [],
+      "functions": [
+        "schema",
+        "offered",
+        "prepare",
+        "save",
+        "compatible_event",
+        "invalid_reason",
+        "finish",
+        "commit",
+        "abort"
+      ]
+    },
+    {
+      "module": "event_trigger.engine.progress_coalescing",
+      "file": "src/event_trigger/engine/progress_coalescing.py",
+      "classes": [],
+      "functions": [
+        "coalesce"
+      ]
+    },
+    {
+      "module": "event_trigger.engine.progress_reference",
+      "file": "src/event_trigger/engine/progress_reference.py",
+      "classes": [],
+      "functions": [
+        "identity",
+        "acknowledge",
+        "drawdown"
+      ]
+    },
+    {
+      "module": "event_trigger.engine.release_cue",
+      "file": "src/event_trigger/engine/release_cue.py",
+      "classes": [],
+      "functions": [
+        "release_cues"
+      ]
+    },
+    {
+      "module": "event_trigger.engine.release_phase",
+      "file": "src/event_trigger/engine/release_phase.py",
+      "classes": [
+        "ReleaseDirectSession"
+      ],
+      "functions": []
+    },
+    {
+      "module": "event_trigger.engine.release_review",
+      "file": "src/event_trigger/engine/release_review.py",
+      "classes": [],
+      "functions": [
+        "expected_release",
+        "defer_entry",
+        "execution_exception",
+        "open_command_complete",
+        "defer_completed_prefix",
+        "resume_at_event"
+      ]
+    },
+    {
+      "module": "event_trigger.engine.rgb_edge",
+      "file": "src/event_trigger/engine/rgb_edge.py",
+      "classes": [
+        "Boundary"
+      ],
+      "functions": [
+        "_sample"
+      ]
+    },
+    {
+      "module": "event_trigger.engine.routed_tools",
+      "file": "src/event_trigger/engine/routed_tools.py",
+      "classes": [
+        "RoutedEpisodeTools"
+      ],
+      "functions": [
+        "main"
+      ]
+    },
+    {
+      "module": "event_trigger.engine.skill_routing",
+      "file": "src/event_trigger/engine/skill_routing.py",
+      "classes": [],
+      "functions": [
+        "stage_for",
+        "digest_packet",
+        "route"
+      ]
+    },
+    {
+      "module": "event_trigger.engine.stage_journal",
+      "file": "src/event_trigger/engine/stage_journal.py",
+      "classes": [],
+      "functions": [
+        "record"
+      ]
+    },
+    {
+      "module": "event_trigger.engine.subtask_transactions",
+      "file": "src/event_trigger/engine/subtask_transactions.py",
+      "classes": [
+        "SubtaskCommitSession"
+      ],
+      "functions": []
+    },
+    {
+      "module": "event_trigger.engine.successor_transactions",
+      "file": "src/event_trigger/engine/successor_transactions.py",
+      "classes": [
+        "System05SuccessorDirectSession"
+      ],
+      "functions": [
+        "successor_content",
+        "can_retarget_current"
+      ]
+    },
+    {
+      "module": "event_trigger.engine.tool_contact_reference",
+      "file": "src/event_trigger/engine/tool_contact_reference.py",
+      "classes": [],
+      "functions": [
+        "_resources",
+        "attach"
+      ]
+    },
+    {
+      "module": "event_trigger.engine.transport_path",
+      "file": "src/event_trigger/engine/transport_path.py",
+      "classes": [],
+      "functions": [
+        "validate_path",
+        "validate_measured_leg"
+      ]
+    },
+    {
+      "module": "event_trigger.engine.unified_tools",
+      "file": "src/event_trigger/engine/unified_tools.py",
+      "classes": [
+        "UnifiedEpisodeTools"
+      ],
+      "functions": [
+        "main"
+      ]
+    },
+    {
+      "module": "event_trigger.evaluation.__init__",
+      "file": "src/event_trigger/evaluation/__init__.py",
+      "classes": [],
+      "functions": []
+    },
+    {
+      "module": "event_trigger.evaluation.campaign",
+      "file": "src/event_trigger/evaluation/campaign.py",
+      "classes": [
+        "Campaign"
+      ],
+      "functions": [
+        "read_json",
+        "atomic_json",
+        "digest",
+        "load_plan",
+        "freeze",
+        "native_outcome",
+        "main"
+      ]
+    },
+    {
+      "module": "event_trigger.evaluation.cohort",
+      "file": "src/event_trigger/evaluation/cohort.py",
+      "classes": [
+        "CohortProcesses"
+      ],
+      "functions": []
+    },
+    {
+      "module": "event_trigger.evaluation.control_cost",
+      "file": "src/event_trigger/evaluation/control_cost.py",
+      "classes": [],
+      "functions": [
+        "response_costs",
+        "read",
+        "attempt",
+        "compare"
+      ]
+    },
+    {
+      "module": "event_trigger.evaluation.outcomes",
+      "file": "src/event_trigger/evaluation/outcomes.py",
+      "classes": [],
+      "functions": [
+        "completed_result"
+      ]
+    },
+    {
+      "module": "event_trigger.evaluation.resident_process",
+      "file": "src/event_trigger/evaluation/resident_process.py",
+      "classes": [
+        "AttachedProcess",
+        "EpisodeHandle",
+        "ResidentProcess"
+      ],
+      "functions": [
+        "process_identity"
+      ]
+    },
+    {
+      "module": "event_trigger.evaluation.resident_worker",
+      "file": "src/event_trigger/evaluation/resident_worker.py",
+      "classes": [],
+      "functions": [
+        "episode_process_state",
+        "serve",
+        "main"
+      ]
+    },
+    {
+      "module": "event_trigger.failure_contract",
+      "file": "src/event_trigger/failure_contract.py",
+      "classes": [],
+      "functions": [
+        "configured",
+        "filter_decisions",
+        "validate_stop"
+      ]
+    },
+    {
+      "module": "event_trigger.history_io",
+      "file": "src/event_trigger/history_io.py",
+      "classes": [
+        "FrameStore"
+      ],
+      "functions": [
+        "append_record",
+        "read_transitions",
+        "copy_episode_tree"
+      ]
+    },
+    {
+      "module": "event_trigger.integrity",
+      "file": "src/event_trigger/integrity.py",
+      "classes": [],
+      "functions": [
+        "package_file",
+        "check"
+      ]
+    },
+    {
+      "module": "event_trigger.interaction_intent",
+      "file": "src/event_trigger/interaction_intent.py",
+      "classes": [],
+      "functions": [
+        "press_actuation_schema",
+        "press_action_schema",
+        "press_outcome_arms",
+        "reusable_press_receipt",
+        "requests_press_intent"
+      ]
+    },
+    {
+      "module": "event_trigger.interfaces",
+      "file": "src/event_trigger/interfaces.py",
+      "classes": [
+        "System0",
+        "System05",
+        "Environment"
+      ],
+      "functions": [
+        "check_system0",
+        "check_system05"
+      ]
+    },
+    {
+      "module": "event_trigger.launcher.__init__",
+      "file": "src/event_trigger/launcher/__init__.py",
+      "classes": [],
+      "functions": []
+    },
+    {
+      "module": "event_trigger.launcher.actor_helper",
+      "file": "src/event_trigger/launcher/actor_helper.py",
+      "classes": [],
+      "functions": [
+        "source"
+      ]
+    },
+    {
+      "module": "event_trigger.launcher.actor_helper_v2",
+      "file": "src/event_trigger/launcher/actor_helper_v2.py",
+      "classes": [],
+      "functions": [
+        "source"
+      ]
+    },
+    {
+      "module": "event_trigger.launcher.bounded_delivery",
+      "file": "src/event_trigger/launcher/bounded_delivery.py",
+      "classes": [
+        "DeliveryIncomplete",
+        "ContextRetired",
+        "DeliveryCapacityExceeded"
+      ],
+      "functions": [
+        "check_capacity",
+        "encoded",
+        "digest",
+        "equal",
+        "verify_image_hashes",
+        "packet_images",
+        "atoms",
+        "pages",
+        "model_images",
+        "expand_model_images",
+        "complete_instruction_guides",
+        "visible",
+        "prepare",
+        "page",
+        "supplement",
+        "_commit_supplement_images",
+        "_main_image_scope",
+        "_verify_supplements",
+        "verify"
+      ]
+    },
+    {
+      "module": "event_trigger.launcher.cli",
+      "file": "src/event_trigger/launcher/cli.py",
+      "classes": [],
+      "functions": [
+        "main"
+      ]
+    },
+    {
+      "module": "event_trigger.launcher.codex_accounting",
+      "file": "src/event_trigger/launcher/codex_accounting.py",
+      "classes": [
+        "CodexAccounting"
+      ],
+      "functions": []
+    },
+    {
+      "module": "event_trigger.launcher.codex_host",
+      "file": "src/event_trigger/launcher/codex_host.py",
+      "classes": [],
+      "functions": [
+        "main"
+      ]
+    },
+    {
+      "module": "event_trigger.launcher.config",
+      "file": "src/event_trigger/launcher/config.py",
+      "classes": [],
+      "functions": [
+        "load_config"
+      ]
+    },
+    {
+      "module": "event_trigger.launcher.context_resume",
+      "file": "src/event_trigger/launcher/context_resume.py",
+      "classes": [],
+      "functions": [
+        "_fresh_delivery",
+        "proof",
+        "request",
+        "resume"
+      ]
+    },
+    {
+      "module": "event_trigger.launcher.contract_view",
+      "file": "src/event_trigger/launcher/contract_view.py",
+      "classes": [],
+      "functions": [
+        "digest",
+        "type_identity",
+        "expanded",
+        "compile_contract",
+        "decode_contract"
+      ]
+    },
+    {
+      "module": "event_trigger.launcher.coordinator_lifecycle",
+      "file": "src/event_trigger/launcher/coordinator_lifecycle.py",
+      "classes": [],
+      "functions": [
+        "now",
+        "read",
+        "enabled",
+        "state_path",
+        "_time",
+        "synchronized",
+        "_owner",
+        "_spawned",
+        "resume",
+        "park",
+        "close",
+        "callback",
+        "_public_final",
+        "effective_finished"
+      ]
+    },
+    {
+      "module": "event_trigger.launcher.correction_context",
+      "file": "src/event_trigger/launcher/correction_context.py",
+      "classes": [],
+      "functions": [
+        "_read",
+        "_sha",
+        "_identity",
+        "correction_context",
+        "edit_motion_feedback",
+        "press_constraints"
+      ]
+    },
+    {
+      "module": "event_trigger.launcher.delegate_helper",
+      "file": "src/event_trigger/launcher/delegate_helper.py",
+      "classes": [],
+      "functions": [
+        "prefix",
+        "coordinator_source",
+        "worker_source"
+      ]
+    },
+    {
+      "module": "event_trigger.launcher.delegated_budget",
+      "file": "src/event_trigger/launcher/delegated_budget.py",
+      "classes": [
+        "BudgetAdmissionBlocked"
+      ],
+      "functions": [
+        "admit",
+        "require_admission"
+      ]
+    },
+    {
+      "module": "event_trigger.launcher.delegated_usage",
+      "file": "src/event_trigger/launcher/delegated_usage.py",
+      "classes": [
+        "DelegatedUsage"
+      ],
+      "functions": []
+    },
+    {
+      "module": "event_trigger.launcher.delegation",
+      "file": "src/event_trigger/launcher/delegation.py",
+      "classes": [
+        "StaleReview",
+        "StaleView",
+        "DelegatedChannel"
+      ],
+      "functions": [
+        "read",
+        "sha",
+        "settings",
+        "worker_spawn_contract",
+        "identity",
+        "register",
+        "coordinator",
+        "current",
+        "resolved",
+        "worker_directory",
+        "native_key",
+        "assign",
+        "worker_command",
+        "worker_prompt",
+        "step",
+        "acknowledged_memory",
+        "view",
+        "_view",
+        "main",
+        "_main",
+        "worker_finished",
+        "signal_next",
+        "await_next",
+        "pump",
+        "process_alive",
+        "launch_pump",
+        "run_pump",
+        "collect_pump",
+        "recover_evidence",
+        "decide",
+        "_decide",
+        "validate_relay",
+        "relay"
+      ]
+    },
+    {
+      "module": "event_trigger.launcher.delivery_audit",
+      "file": "src/event_trigger/launcher/delivery_audit.py",
+      "classes": [],
+      "functions": [
+        "read",
+        "visible_deliveries",
+        "audit_run"
+      ]
+    },
+    {
+      "module": "event_trigger.launcher.episode_router",
+      "file": "src/event_trigger/launcher/episode_router.py",
+      "classes": [],
+      "functions": [
+        "_terminal",
+        "_directory",
+        "_publish",
+        "run",
+        "launch",
+        "next_metadata"
+      ]
+    },
+    {
+      "module": "event_trigger.launcher.event_presentation",
+      "file": "src/event_trigger/launcher/event_presentation.py",
+      "classes": [
+        "EventPresentation"
+      ],
+      "functions": []
+    },
+    {
+      "module": "event_trigger.launcher.evidence_api",
+      "file": "src/event_trigger/launcher/evidence_api.py",
+      "classes": [
+        "EvidenceBindingError",
+        "_QueryError"
+      ],
+      "functions": [
+        "describe",
+        "_encoded",
+        "_inside",
+        "_load",
+        "_sha",
+        "_binding",
+        "_closed",
+        "_selection",
+        "_normalize",
+        "_operations",
+        "_history",
+        "_instructions",
+        "_record",
+        "_dispatch",
+        "query"
+      ]
+    },
+    {
+      "module": "event_trigger.launcher.evidence_recovery",
+      "file": "src/event_trigger/launcher/evidence_recovery.py",
+      "classes": [],
+      "functions": [
+        "helper_binding_loss",
+        "classify",
+        "continue_review",
+        "blocked",
+        "reroute_retired"
+      ]
+    },
+    {
+      "module": "event_trigger.launcher.execution_segment_view",
+      "file": "src/event_trigger/launcher/execution_segment_view.py",
+      "classes": [],
+      "functions": [
+        "digest",
+        "record_id",
+        "summary",
+        "restore",
+        "record"
+      ]
+    },
+    {
+      "module": "event_trigger.launcher.history_access",
+      "file": "src/event_trigger/launcher/history_access.py",
+      "classes": [],
+      "functions": [
+        "crop_box",
+        "normalize",
+        "read"
+      ]
+    },
+    {
+      "module": "event_trigger.launcher.image_registry",
+      "file": "src/event_trigger/launcher/image_registry.py",
+      "classes": [
+        "EpisodeImages"
+      ],
+      "functions": []
+    },
+    {
+      "module": "event_trigger.launcher.latest",
+      "file": "src/event_trigger/launcher/latest.py",
+      "classes": [],
+      "functions": [
+        "load_profile",
+        "build_plan",
+        "freeze",
+        "preflight",
+        "run",
+        "main"
+      ]
+    },
+    {
+      "module": "event_trigger.launcher.local_actor",
+      "file": "src/event_trigger/launcher/local_actor.py",
+      "classes": [],
+      "functions": [
+        "bind_actor",
+        "_bind_actor",
+        "contracts",
+        "wait_event",
+        "submit",
+        "resume_wait",
+        "submit_decision",
+        "_submit_decision",
+        "_assert_delivery_context"
+      ]
+    },
+    {
+      "module": "event_trigger.launcher.local_campaign",
+      "file": "src/event_trigger/launcher/local_campaign.py",
+      "classes": [],
+      "functions": [
+        "_live_hosts",
+        "_launch_barrier",
+        "set_launch_barrier",
+        "set_parallelism",
+        "stop_models",
+        "initialize",
+        "status",
+        "revise",
+        "launch_next",
+        "_launch_resident"
+      ]
+    },
+    {
+      "module": "event_trigger.launcher.local_channel",
+      "file": "src/event_trigger/launcher/local_channel.py",
+      "classes": [
+        "LocalChannel"
+      ],
+      "functions": [
+        "atomic"
+      ]
+    },
+    {
+      "module": "event_trigger.launcher.local_host",
+      "file": "src/event_trigger/launcher/local_host.py",
+      "classes": [],
+      "functions": [
+        "install_cancellation_guard",
+        "main"
+      ]
+    },
+    {
+      "module": "event_trigger.launcher.local_host_entry",
+      "file": "src/event_trigger/launcher/local_host_entry.py",
+      "classes": [],
+      "functions": [
+        "resident_episode",
+        "main"
+      ]
+    },
+    {
+      "module": "event_trigger.launcher.motion_view",
+      "file": "src/event_trigger/launcher/motion_view.py",
+      "classes": [],
+      "functions": [
+        "series",
+        "unpack",
+        "encode",
+        "decode",
+        "mechanics"
+      ]
+    },
+    {
+      "module": "event_trigger.launcher.observation_compare",
+      "file": "src/event_trigger/launcher/observation_compare.py",
+      "classes": [],
+      "functions": [
+        "resolution",
+        "normalize",
+        "sources",
+        "read"
+      ]
+    },
+    {
+      "module": "event_trigger.launcher.observation_sources",
+      "file": "src/event_trigger/launcher/observation_sources.py",
+      "classes": [],
+      "functions": [
+        "detail_source",
+        "decode"
+      ]
+    },
+    {
+      "module": "event_trigger.launcher.path_presentation",
+      "file": "src/event_trigger/launcher/path_presentation.py",
+      "classes": [],
+      "functions": [
+        "_map",
+        "expand",
+        "compact"
+      ]
+    },
+    {
+      "module": "event_trigger.launcher.presentation",
+      "file": "src/event_trigger/launcher/presentation.py",
+      "classes": [],
+      "functions": [
+        "protocol_guide",
+        "encoded_size",
+        "read",
+        "_commit",
+        "_resolve_input",
+        "present"
+      ]
+    },
+    {
+      "module": "event_trigger.launcher.provider_recovery",
+      "file": "src/event_trigger/launcher/provider_recovery.py",
+      "classes": [],
+      "functions": [
+        "plan"
+      ]
+    },
+    {
+      "module": "event_trigger.launcher.receipt_presentation",
+      "file": "src/event_trigger/launcher/receipt_presentation.py",
+      "classes": [],
+      "functions": [
+        "compact",
+        "expand"
+      ]
+    },
+    {
+      "module": "event_trigger.launcher.recipient_images",
+      "file": "src/event_trigger/launcher/recipient_images.py",
+      "classes": [],
+      "functions": [
+        "directory",
+        "receipts",
+        "key",
+        "select",
+        "commit",
+        "verify_reuse"
+      ]
+    },
+    {
+      "module": "event_trigger.launcher.replay_access",
+      "file": "src/event_trigger/launcher/replay_access.py",
+      "classes": [],
+      "functions": [
+        "read",
+        "workspace",
+        "query"
+      ]
+    },
+    {
+      "module": "event_trigger.launcher.review_fields",
+      "file": "src/event_trigger/launcher/review_fields.py",
+      "classes": [],
+      "functions": [
+        "press_history_preference",
+        "press_field",
+        "project",
+        "field"
+      ]
+    },
+    {
+      "module": "event_trigger.launcher.robot_reference",
+      "file": "src/event_trigger/launcher/robot_reference.py",
+      "classes": [],
+      "functions": [
+        "normalize",
+        "read"
+      ]
+    },
+    {
+      "module": "event_trigger.launcher.session_usage",
+      "file": "src/event_trigger/launcher/session_usage.py",
+      "classes": [
+        "SessionUsage"
+      ],
+      "functions": []
+    },
+    {
+      "module": "event_trigger.launcher.source_tree",
+      "file": "src/event_trigger/launcher/source_tree.py",
+      "classes": [],
+      "functions": [
+        "import_root",
+        "ensure_source"
+      ]
+    },
+    {
+      "module": "event_trigger.launcher.stage_memory",
+      "file": "src/event_trigger/launcher/stage_memory.py",
+      "classes": [],
+      "functions": [
+        "lifetime",
+        "receipts",
+        "publish",
+        "completion_evidence",
+        "released"
+      ]
+    },
+    {
+      "module": "event_trigger.launcher.stage_summary_view",
+      "file": "src/event_trigger/launcher/stage_summary_view.py",
+      "classes": [],
+      "functions": [
+        "size",
+        "expand",
+        "compact"
+      ]
+    },
+    {
+      "module": "event_trigger.launcher.startup",
+      "file": "src/event_trigger/launcher/startup.py",
+      "classes": [],
+      "functions": [
+        "initialize_campaign"
+      ]
+    },
+    {
+      "module": "event_trigger.launcher.substep_history",
+      "file": "src/event_trigger/launcher/substep_history.py",
+      "classes": [],
+      "functions": [
+        "_archive",
+        "normalize",
+        "coverage",
+        "selected_archives",
+        "read",
+        "_read"
+      ]
+    },
+    {
+      "module": "event_trigger.launcher.trajectory_timing",
+      "file": "src/event_trigger/launcher/trajectory_timing.py",
+      "classes": [],
+      "functions": [
+        "seconds",
+        "merge",
+        "subtract",
+        "duration",
+        "partition",
+        "rows",
+        "view_keys",
+        "analyze"
+      ]
+    },
+    {
+      "module": "event_trigger.launcher.worker_bootstrap",
+      "file": "src/event_trigger/launcher/worker_bootstrap.py",
+      "classes": [],
+      "functions": [
+        "script",
+        "task"
+      ]
+    },
+    {
+      "module": "event_trigger.model_lifecycle",
+      "file": "src/event_trigger/model_lifecycle.py",
+      "classes": [
+        "ResidentModels"
+      ],
+      "functions": []
+    },
+    {
+      "module": "event_trigger.observation_cache",
+      "file": "src/event_trigger/observation_cache.py",
+      "classes": [
+        "ObservationCache"
+      ],
+      "functions": []
+    },
+    {
+      "module": "event_trigger.paths",
+      "file": "src/event_trigger/paths.py",
+      "classes": [],
+      "functions": []
+    },
+    {
+      "module": "event_trigger.policy_agent.__init__",
+      "file": "src/event_trigger/policy_agent/__init__.py",
+      "classes": [],
+      "functions": []
+    },
+    {
+      "module": "event_trigger.policy_agent.robodojo.__init__",
+      "file": "src/event_trigger/policy_agent/robodojo/__init__.py",
+      "classes": [],
+      "functions": []
+    },
+    {
+      "module": "event_trigger.policy_agent.robodojo.io",
+      "file": "src/event_trigger/policy_agent/robodojo/io.py",
+      "classes": [
+        "InputError",
+        "ControllerContractError",
+        "DecisionContextRetired"
+      ],
+      "functions": [
+        "sha256",
+        "write_json",
+        "require"
+      ]
+    },
+    {
+      "module": "event_trigger.policy_agent.robodojo.prompt_context",
+      "file": "src/event_trigger/policy_agent/robodojo/prompt_context.py",
+      "classes": [],
+      "functions": []
+    },
+    {
+      "module": "event_trigger.policy_agent.robodojo.robodojo_server.__init__",
+      "file": "src/event_trigger/policy_agent/robodojo/robodojo_server/__init__.py",
+      "classes": [],
+      "functions": []
+    },
+    {
+      "module": "event_trigger.policy_agent.robodojo.robodojo_server.action_edit_kinematics",
+      "file": "src/event_trigger/policy_agent/robodojo/robodojo_server/action_edit_kinematics.py",
+      "classes": [],
+      "functions": [
+        "transform",
+        "pose",
+        "edited_targets"
+      ]
+    },
+    {
+      "module": "event_trigger.policy_agent.robodojo.robodojo_server.client",
+      "file": "src/event_trigger/policy_agent/robodojo/robodojo_server/client.py",
+      "classes": [
+        "RoboDojoTools"
+      ],
+      "functions": [
+        "validate_dual_response"
+      ]
+    },
+    {
+      "module": "event_trigger.policy_agent.robodojo.robodojo_server.gate_assessment",
+      "file": "src/event_trigger/policy_agent/robodojo/robodojo_server/gate_assessment.py",
+      "classes": [],
+      "functions": [
+        "is_compact",
+        "validate_assessment",
+        "previous_observation"
+      ]
+    },
+    {
+      "module": "event_trigger.policy_agent.robodojo.robodojo_server.gpt_only_client",
+      "file": "src/event_trigger/policy_agent/robodojo/robodojo_server/gpt_only_client.py",
+      "classes": [],
+      "functions": [
+        "validate_action"
+      ]
+    },
+    {
+      "module": "event_trigger.policy_agent.robodojo.robodojo_server.kinematics",
+      "file": "src/event_trigger/policy_agent/robodojo/robodojo_server/kinematics.py",
+      "classes": [
+        "ArmFK",
+        "DualKinematics"
+      ],
+      "functions": []
+    },
+    {
+      "module": "event_trigger.policy_agent.robodojo.robodojo_server.validation",
+      "file": "src/event_trigger/policy_agent/robodojo/robodojo_server/validation.py",
+      "classes": [],
+      "functions": [
+        "angles",
+        "_contains_cjk",
+        "validate_public_language",
+        "validate_response"
+      ]
+    },
+    {
+      "module": "event_trigger.policy_agent.robodojo.settings",
+      "file": "src/event_trigger/policy_agent/robodojo/settings.py",
+      "classes": [],
+      "functions": []
+    },
+    {
+      "module": "event_trigger.policy_agent.robodojo.skill.__init__",
+      "file": "src/event_trigger/policy_agent/robodojo/skill/__init__.py",
+      "classes": [],
+      "functions": []
+    },
+    {
+      "module": "event_trigger.policy_agent.robodojo.skill.compact_assessment",
+      "file": "src/event_trigger/policy_agent/robodojo/skill/compact_assessment.py",
+      "classes": [],
+      "functions": [
+        "motion_verdict_allowed",
+        "bind_motion_verdict",
+        "grasp_handback_form",
+        "bind_grasp_handback",
+        "current_stage",
+        "prefix_form",
+        "expand_prefix",
+        "offered",
+        "schema"
+      ]
+    },
+    {
+      "module": "event_trigger.policy_agent.robodojo.skill.decision_contract",
+      "file": "src/event_trigger/policy_agent/robodojo/skill/decision_contract.py",
+      "classes": [
+        "DecisionTicket"
+      ],
+      "functions": [
+        "digest",
+        "obj",
+        "enum",
+        "shared_schema",
+        "appended_occurrences",
+        "validate_shape"
+      ]
+    },
+    {
+      "module": "event_trigger.policy_agent.robodojo.skill.decision_json",
+      "file": "src/event_trigger/policy_agent/robodojo/skill/decision_json.py",
+      "classes": [],
+      "functions": [
+        "decode"
+      ]
+    },
+    {
+      "module": "event_trigger.policy_agent.robodojo.skill.decision_loop",
+      "file": "src/event_trigger/policy_agent/robodojo/skill/decision_loop.py",
+      "classes": [
+        "TokenBudgetExceeded",
+        "DecisionValidationExhausted"
+      ],
+      "functions": [
+        "_check_budget",
+        "_record",
+        "_usage",
+        "_reset_delivery_context",
+        "_start_decision",
+        "_hold_provider_refusal",
+        "_await_decision",
+        "run_decision_cycle"
+      ]
+    },
+    {
+      "module": "event_trigger.policy_agent.robodojo.skill.decision_tool",
+      "file": "src/event_trigger/policy_agent/robodojo/skill/decision_tool.py",
+      "classes": [],
+      "functions": [
+        "enabled",
+        "capture",
+        "reply",
+        "acknowledge",
+        "require_dispatch_boundary",
+        "finish_stage"
+      ]
+    },
+    {
+      "module": "event_trigger.policy_agent.robodojo.skill.evidence_comparison",
+      "file": "src/event_trigger/policy_agent/robodojo/skill/evidence_comparison.py",
+      "classes": [],
+      "functions": [
+        "collect"
+      ]
+    },
+    {
+      "module": "event_trigger.policy_agent.robodojo.skill.evidence_delivery",
+      "file": "src/event_trigger/policy_agent/robodojo/skill/evidence_delivery.py",
+      "classes": [
+        "EvidenceDelivery"
+      ],
+      "functions": [
+        "digest"
+      ]
+    },
+    {
+      "module": "event_trigger.policy_agent.robodojo.skill.evidence_streams",
+      "file": "src/event_trigger/policy_agent/robodojo/skill/evidence_streams.py",
+      "classes": [],
+      "functions": [
+        "bound_context",
+        "collect"
+      ]
+    },
+    {
+      "module": "event_trigger.policy_agent.robodojo.skill.evidence_tool",
+      "file": "src/event_trigger/policy_agent/robodojo/skill/evidence_tool.py",
+      "classes": [],
+      "functions": [
+        "reader",
+        "collect",
+        "collect_partial",
+        "respond",
+        "commit_delivery"
+      ]
+    },
+    {
+      "module": "event_trigger.policy_agent.robodojo.skill.grasp_comparison",
+      "file": "src/event_trigger/policy_agent/robodojo/skill/grasp_comparison.py",
+      "classes": [],
+      "functions": [
+        "measure",
+        "collect"
+      ]
+    },
+    {
+      "module": "event_trigger.policy_agent.robodojo.skill.history_context",
+      "file": "src/event_trigger/policy_agent/robodojo/skill/history_context.py",
+      "classes": [
+        "HistoryContextError",
+        "EpisodeHistoryContext"
+      ],
+      "functions": [
+        "_packet",
+        "_pointer"
+      ]
+    },
+    {
+      "module": "event_trigger.policy_agent.robodojo.skill.image_preview",
+      "file": "src/event_trigger/policy_agent/robodojo/skill/image_preview.py",
+      "classes": [],
+      "functions": [
+        "image_max_edge",
+        "prepare_image"
+      ]
+    },
+    {
+      "module": "event_trigger.policy_agent.robodojo.skill.instruction_delivery",
+      "file": "src/event_trigger/policy_agent/robodojo/skill/instruction_delivery.py",
+      "classes": [
+        "InstructionDelivery"
+      ],
+      "functions": [
+        "needs_loading_interface",
+        "current_frame_review",
+        "_action_review"
+      ]
+    },
+    {
+      "module": "event_trigger.policy_agent.robodojo.skill.interaction_images",
+      "file": "src/event_trigger/policy_agent/robodojo/skill/interaction_images.py",
+      "classes": [
+        "InteractionImages"
+      ],
+      "functions": []
+    },
+    {
+      "module": "event_trigger.policy_agent.robodojo.skill.model_transport",
+      "file": "src/event_trigger/policy_agent/robodojo/skill/model_transport.py",
+      "classes": [],
+      "functions": [
+        "config",
+        "retry_delay",
+        "diagnosis"
+      ]
+    },
+    {
+      "module": "event_trigger.policy_agent.robodojo.skill.network_recovery",
+      "file": "src/event_trigger/policy_agent/robodojo/skill/network_recovery.py",
+      "classes": [],
+      "functions": [
+        "retry_delay",
+        "is_provider_refusal",
+        "provider_rejection_diagnosis",
+        "is_network_error",
+        "terminal_turn"
+      ]
+    },
+    {
+      "module": "event_trigger.policy_agent.robodojo.skill.output_schema",
+      "file": "src/event_trigger/policy_agent/robodojo/skill/output_schema.py",
+      "classes": [],
+      "functions": [
+        "validate_output_schema"
+      ]
+    },
+    {
+      "module": "event_trigger.policy_agent.robodojo.skill.run",
+      "file": "src/event_trigger/policy_agent/robodojo/skill/run.py",
+      "classes": [
+        "CodexPolicy"
+      ],
+      "functions": [
+        "tool_specs",
+        "prepare_workspace",
+        "toml_value",
+        "agent_config",
+        "content_items",
+        "image_delivery_key"
+      ]
+    },
+    {
+      "module": "event_trigger.policy_agent.robodojo.skill.stage_context",
+      "file": "src/event_trigger/policy_agent/robodojo/skill/stage_context.py",
+      "classes": [
+        "StageContext"
+      ],
+      "functions": []
+    },
+    {
+      "module": "event_trigger.policy_agent.robodojo.skill.tool_view_proof",
+      "file": "src/event_trigger/policy_agent/robodojo/skill/tool_view_proof.py",
+      "classes": [],
+      "functions": [
+        "_hash",
+        "_text",
+        "expect",
+        "_matches",
+        "require_visible"
+      ]
+    },
+    {
+      "module": "event_trigger.policy_agent.robodojo.skill.transport",
+      "file": "src/event_trigger/policy_agent/robodojo/skill/transport.py",
+      "classes": [
+        "StdioAppServer"
+      ],
+      "functions": []
+    },
+    {
+      "module": "event_trigger.policy_agent.robodojo.skill.working_memory",
+      "file": "src/event_trigger/policy_agent/robodojo/skill/working_memory.py",
+      "classes": [],
+      "functions": [
+        "evidence_access",
+        "save_decision"
+      ]
+    },
+    {
+      "module": "event_trigger.policy_agent.robot_control.__init__",
+      "file": "src/event_trigger/policy_agent/robot_control/__init__.py",
+      "classes": [],
+      "functions": []
+    },
+    {
+      "module": "event_trigger.policy_agent.robot_control.control",
+      "file": "src/event_trigger/policy_agent/robot_control/control.py",
+      "classes": [
+        "RobotCollisionChecker",
+        "GuardedController"
+      ],
+      "functions": [
+        "target_gripper_opening",
+        "pose_errors",
+        "bounded_target"
+      ]
+    },
+    {
+      "module": "event_trigger.policy_agent.robot_control.isolation",
+      "file": "src/event_trigger/policy_agent/robot_control/isolation.py",
+      "classes": [],
+      "functions": [
+        "interpreter_layout",
+        "build_jail",
+        "child_setup",
+        "own_agent_workspace"
+      ]
+    },
+    {
+      "module": "event_trigger.policy_agent.robot_control.isolation_exec",
+      "file": "src/event_trigger/policy_agent/robot_control/isolation_exec.py",
+      "classes": [],
+      "functions": [
+        "main"
+      ]
+    },
+    {
+      "module": "event_trigger.press_guidance",
+      "file": "src/event_trigger/press_guidance.py",
+      "classes": [],
+      "functions": [
+        "source"
+      ]
+    },
+    {
+      "module": "event_trigger.render_device",
+      "file": "src/event_trigger/render_device.py",
+      "classes": [],
+      "functions": [
+        "prepare",
+        "receipt"
+      ]
+    },
+    {
+      "module": "event_trigger.reporting",
+      "file": "src/event_trigger/reporting.py",
+      "classes": [],
+      "functions": [
+        "read",
+        "atomic",
+        "tokens",
+        "batch_tokens",
+        "publish_batch_tokens",
+        "video"
+      ]
+    },
+    {
+      "module": "event_trigger.rgb_cameras",
+      "file": "src/event_trigger/rgb_cameras.py",
+      "classes": [
+        "NativeRGB"
+      ],
+      "functions": []
+    },
+    {
+      "module": "event_trigger.robot_references",
+      "file": "src/event_trigger/robot_references.py",
+      "classes": [],
+      "functions": [
+        "copy_robot_references"
+      ]
+    },
+    {
+      "module": "event_trigger.runtime",
+      "file": "src/event_trigger/runtime.py",
+      "classes": [],
+      "functions": [
+        "compose",
+        "inspect_composition",
+        "run_episode"
+      ]
+    },
+    {
+      "module": "event_trigger.snapshot_assets",
+      "file": "src/event_trigger/snapshot_assets.py",
+      "classes": [],
+      "functions": [
+        "shared_store",
+        "digest",
+        "copier"
+      ]
+    },
+    {
+      "module": "event_trigger.validation",
+      "file": "src/event_trigger/validation.py",
+      "classes": [],
+      "functions": [
+        "baseline_parity",
+        "validate"
+      ]
+    },
+    {
+      "module": "event_trigger.video_presentation",
+      "file": "src/event_trigger/video_presentation.py",
+      "classes": [
+        "Painter"
+      ],
+      "functions": [
+        "read",
+        "kind",
+        "delta_mm",
+        "rotation_deg",
+        "event_record",
+        "load_story",
+        "acknowledged",
+        "actual_vector",
+        "_font",
+        "_hold_frames",
+        "render",
+        "write_viewer"
+      ]
+    },
+    {
+      "module": "event_trigger.video_render",
+      "file": "src/event_trigger/video_render.py",
+      "classes": [],
+      "functions": [
+        "_decision_kind",
+        "decision_markers",
+        "_bar_x",
+        "executed_intents",
+        "main"
+      ]
+    }
+  ]
+}

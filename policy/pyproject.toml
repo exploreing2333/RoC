@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "roc-policy"
+version = "1.0.0"
+requires-python = ">=3.10"
+description = "RoC policy model and explicit external checkpoint interface"
+readme = "README.md"
+dependencies = ["numpy", "Pillow", "PyYAML", "torch>=2.8,<2.9", "torchvision>=0.23,<0.24", "transformers>=4.51,<5", "accelerate>=1.0", "safetensors", "hydra-core>=1.3", "einops", "opencv-python-headless", "scipy", "imageio", "imageio-ffmpeg", "tqdm", "ftfy", "rich", "gitpython", "av", "matplotlib"]
+
+[project.scripts]
+policy-train = "policy.train:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.data-files]
+"share/roc-policy/configs" = ["configs/train.yaml"]
+
+"share/roc-policy" = ["NOTICE.md", "LICENSE"]
+"share/roc-policy/licenses" = ["licenses/Apache-2.0.txt", "licenses/PyTorch3D-BSD.txt"]
+
+[project.optional-dependencies]
+online = ["roc-monitor==1.0.0"]
+train-distributed = ["deepspeed>=0.16"]
+tracking = ["wandb"]
+test = ["pytest>=8"]
