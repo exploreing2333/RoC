@@ -68,6 +68,7 @@ footer .wrap {
 .bar {
   min-height: 74px;
   justify-content: space-between;
+  gap: 24px;
   border-bottom: 1px solid #43504a;
 }
 .brand {
@@ -86,8 +87,13 @@ footer .wrap {
   border-right: 7px solid var(--lime);
 }
 nav {
-  gap: clamp(13px, 3vw, 42px);
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px clamp(13px, 3vw, 42px);
   font-size: 0.94rem;
+}
+nav a {
+  white-space: nowrap;
 }
 nav a:hover {
   color: var(--lime);

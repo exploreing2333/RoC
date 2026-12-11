@@ -85,45 +85,6 @@ event-trigger run --task episode --seed 100000 --episode-index 0
 
 The supplied policy interface uses three RGB cameras and 14-dimensional dual-arm joint actions. The environment adapter provides observations and executes actions in that representation. Runtime review and subtask-transition procedures are described in [Architecture](event_trigger/docs/ARCHITECTURE.md) and [Runtime Instructions](event_trigger/docs/SKILLS.md).
 
-## Verification
-
-Run the repository verification command after installation:
-
-```bash
-python tools/verify.py
-```
-
-This command checks source distribution contents, installed package resources, model imports, and the offline test suite. The tests use synthetic observations and small randomly initialized models. Training with external data and pretrained checkpoints, simulator rollouts, and physical robot execution are separate procedures.
-
-## Packaging
-
-Create the source archive outside the repository:
-
-```bash
-python tools/build_release.py --output /external/releases
-```
-
-Build individual Python distributions with:
-
-```bash
-python -m pip install build
-python -m build event_trigger
-python -m build monitor
-python -m build policy
-```
-
-After modifying Event Trigger source or runtime resources, regenerate its integrity manifests with `python event_trigger/tools/seal_package.py` and rerun verification. The source archive and Python distributions exclude model weights, datasets, training outputs, and website media.
-
-## Project Website
-
-The website is maintained on the `gh-pages` branch. The root HTML, CSS, JavaScript, and `assets/` files can also be served locally:
-
-```bash
-python3 -m http.server 8000
-```
-
-`python3 build_site.py` exports the site to `dist/`. See [Website Maintenance](docs/SITE.md) for the file layout and media attribution.
-
 ## License
 
 Original integration code is distributed under the [MIT License](LICENSE). Third-party attribution, applicable license terms, and the pending upstream Monitor license-file confirmation are recorded in [NOTICE.md](NOTICE.md).
