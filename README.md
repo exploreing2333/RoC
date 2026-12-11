@@ -62,29 +62,6 @@ policy-train --config /external/policy/train.yaml
 
 The trainer writes `config.yaml` and checkpoints to the configured output locations. Retain the training normalization statistics as `dataset_stats.json` for deployment. Sample shapes, preprocessing, distributed invocation, and checkpoint resumption are specified in the [Policy training procedure](policy/README.md#training-procedure).
 
-## Online Execution
-
-1. Prepare the policy checkpoint, monitor checkpoint, foundation-model assets, and normalization statistics according to [External Assets](event_trigger/docs/ASSETS.md).
-2. Copy `event_trigger/config/providers.example.json` to the deployment directory. Set the model paths, policy and monitor CUDA devices, and environment factory. For other providers, use `providers.generic.example.json` and the [component interfaces](event_trigger/docs/INTERFACES.md).
-3. Configure the [actor transport](event_trigger/docs/CODEX_INTERFACE.md) and select directories for deployment configuration and episode outputs.
-4. Validate the configuration and construct a launch plan:
-
-```bash
-export EVENT_TRIGGER_CONFIG=/external/deployment/providers.json
-export EVENT_TRIGGER_RUNS=/external/runs
-
-event-trigger doctor --config "$EVENT_TRIGGER_CONFIG"
-event-trigger plan --task episode --seed 100000 --episode-index 0
-```
-
-`doctor` and `plan` perform configuration and launch checks. After the external assets, environment, and actor transport have been configured, start execution with the same episode arguments:
-
-```bash
-event-trigger run --task episode --seed 100000 --episode-index 0
-```
-
-The supplied policy interface uses three RGB cameras and 14-dimensional dual-arm joint actions. The environment adapter provides observations and executes actions in that representation. Runtime review and subtask-transition procedures are described in [Architecture](event_trigger/docs/ARCHITECTURE.md) and [Runtime Instructions](event_trigger/docs/SKILLS.md).
-
 ## License
 
 Original integration code is distributed under the [MIT License](LICENSE). Third-party attribution, applicable license terms, and the pending upstream Monitor license-file confirmation are recorded in [NOTICE.md](NOTICE.md).
