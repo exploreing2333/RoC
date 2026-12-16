@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#1a2528" />
     <meta
       name="description"
-      content="Reasoning on Call pairs a low-level robot policy with on-demand reasoning. Watch experiments on the SO-ARM101 robot and in RMBench simulation."
+      content="Reasoning on Call uses a visual monitor to trigger execution repair and plan revision during long-horizon robot manipulation."
     />
     <title>RoC · Reasoning on Call</title>
     <link
@@ -113,8 +113,7 @@
         <div class="wrap">
           <h2 id="results-heading">RMBench Simulation Results</h2>
           <p class="results-intro" id="results-scope">
-            Averages across nine tasks, with 30 independent trials per task for
-            each method.
+            Each method was evaluated in 30 independent trials on each of nine tasks.
           </p>
           <table
             aria-labelledby="results-heading"
@@ -166,8 +165,6 @@
             </tbody>
           </table>
           <p class="results-note" id="results-note">
-            Success-rate gains are in percentage points (pp). Token and time
-            reductions are relative to each baseline.
             <a
               class="source"
               href="assets/papers/roc-paper-and-supplement.pdf#page=6"
@@ -200,7 +197,7 @@
             />
           </picture>
           <figcaption>
-            <b>RoC Control Loop and Reasoning on Call</b>
+            <b>RoC Control Loop</b>
             <span
               ><a
                 class="source"
@@ -209,7 +206,11 @@
               >
               ·
               <a class="source" href="assets/figures/control-loop.webp"
-                >Figure 2 from the paper</a
+                >Figure 2</a
+              >
+              ·
+              <a class="source" href="https://creativecommons.org/licenses/by-sa/4.0/"
+                >CC BY-SA 4.0</a
               ></span
             >
           </figcaption>
@@ -264,8 +265,13 @@
             </button>
           </div>
           <p class="section-intro">
-            Each task shows the three methods on the same demonstration
-            timeline. Select a clip for a closer view.
+            RoC uses GPT-6.1 Sol (xhigh). GPT-as-Policy and Direct Control use
+            GPT-6 Astra (xhigh).
+            <a
+              class="source"
+              href="assets/papers/roc-paper-and-supplement.pdf#page=11"
+              >Supplement §1.2</a
+            >
           </p>
           <div class="rollout-wall" id="rollout-wall">
             <figure class="task-comparison">
@@ -481,15 +487,6 @@
               </div>
             </figure>
           </div>
-          <p class="protocol">
-            The reported configurations use GPT-6.1 Sol (xhigh) for RoC and
-            GPT-6 Astra (xhigh) for both agent-based baselines.
-            <a
-              class="source"
-              href="assets/papers/roc-paper-and-supplement.pdf#page=11"
-              >Supplement §1.2</a
-            >
-          </p>
           <div class="case-studies">
             <figure>
               <h3>Execution Repair</h3>
@@ -541,7 +538,6 @@
           <details class="comparison ablation">
             <summary>Ablation of Event Triggers</summary>
             <p>
-              Each pair shows execution with and without the indicated trigger.
               <a
                 class="source"
                 href="assets/papers/roc-paper-and-supplement.pdf#page=10"
@@ -729,8 +725,7 @@
             </div>
           </div>
           <p class="media-note">
-            The curves in the three task videos show the monitor’s estimate of
-            progress within the active subtask.
+            Each curve shows estimated progress within the active subtask.
           </p>
         </div>
       </section>
@@ -751,15 +746,6 @@
               >arXiv Record</a
             >
           </div>
-          <p class="credit">
-            The homepage animation is redrawn from the project presentation.
-            The control-loop animation is adapted from Figure 2. Figure 2 is
-            reproduced from the paper under
-            <a href="https://creativecommons.org/licenses/by-sa/4.0/"
-              >CC BY-SA 4.0</a
-            >. Experiment footage comes from the project demonstration and
-            RMBench trajectory recordings.
-          </p>
         </div>
       </section>
     </main>
